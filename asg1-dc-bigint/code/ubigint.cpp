@@ -11,44 +11,46 @@ using namespace std;
 #include "ubigint.h"
 
 ubigint::ubigint (unsigned long that): uvalue (that) {
-   DEBUGF ('~', this << " -> " << uvalue)
+ //  DEBUGF ('~', this << " -> " << uvalue)
 }
 
 ubigint::ubigint (const string& that): uvalue(0) {
-   DEBUGF ('~', "that = \"" << that << "\"");
+  // DEBUGF ('~', "that = \"" << that << "\"");
    for (char digit: that) {
       if (not isdigit (digit)) {
          throw invalid_argument ("ubigint::ubigint(" + that + ")");
       }
-      uvalue = uvalue * 10 + digit - '0';
+     // uvalue = uvalue * 10 + digit - '0';
+     uvalue.push_front(digit - '0');
    }
+   delete_leading_zeroes(uvalue);
 }
 
-ubigint ubigint::operator+ (const ubigint& that) const {
+/*ubigint ubigint::operator+ (const ubigint& that) const {
    DEBUGF ('u', *this << "+" << that);
    ubigint result (uvalue + that.uvalue);
    DEBUGF ('u', result);
    return result;
-}
+}*/
 
-ubigint ubigint::operator- (const ubigint& that) const {
+/*ubigint ubigint::operator- (const ubigint& that) const {
    if (*this < that) throw domain_error ("ubigint::operator-(a<b)");
    return ubigint (uvalue - that.uvalue);
-}
+}*/
 
-ubigint ubigint::operator* (const ubigint& that) const {
+/*ubigint ubigint::operator* (const ubigint& that) const {
    return ubigint (uvalue * that.uvalue);
-}
+}*/
 
-void ubigint::multiply_by_2() {
+/*void ubigint::multiply_by_2() {
    uvalue *= 2;
-}
+}*/
 
-void ubigint::divide_by_2() {
+/*void ubigint::divide_by_2() {
    uvalue /= 2;
-}
+}*/
 
-
+/*
 struct quo_rem { ubigint quotient; ubigint remainder; };
 quo_rem udivide (const ubigint& dividend, const ubigint& divisor_) {
    // NOTE: udivide is a non-member function.
@@ -73,8 +75,8 @@ quo_rem udivide (const ubigint& dividend, const ubigint& divisor_) {
    DEBUGF ('/', "quotient = " << quotient);
    DEBUGF ('/', "remainder = " << remainder);
    return {.quotient = quotient, .remainder = remainder};
-}
-
+}*/
+/*
 ubigint ubigint::operator/ (const ubigint& that) const {
    return udivide (*this, that).quotient;
 }
@@ -95,8 +97,12 @@ void ubigint::print() const {
    DEBUGF ('p', this << " -> " << *this);
    cout << uvalue;
 }
-
+*/
+void ubigint::delete_leading_zeroes(ubigvalue_t& that) {
+   while(that.size() > 0 && that.back() == 0) that.pop_back(); 
+}
+/*
 ostream& operator<< (ostream& out, const ubigint& that) { 
    return out << "ubigint(" << that.uvalue << ")";
-}
+}*/
 

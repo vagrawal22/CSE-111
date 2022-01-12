@@ -36,6 +36,8 @@ class bigint {
 
       bool operator== (const bigint&) const;
       bool operator<  (const bigint&) const;
+     
+      bool is_larger (const bigint&) const;
 
       void print() const;
 };
