@@ -1,0 +1,9 @@
+//TEST// for cmd in "uint8print" \
+//TEST//            "uint8print | cat -t" \
+//TEST//            "uint8print | od -c"
+//TEST// do
+//TEST//    echo ""
+//TEST//    echo bash: $cmd
+//TEST//    sh -c "$cmd"
+//TEST// done >uint8print.out
+//TEST// mkpspdf uint8print.ps uint8print.cpp uint8print.out
