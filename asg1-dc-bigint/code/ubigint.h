@@ -17,7 +17,6 @@ using namespace std;
 class ubigint {
    friend ostream& operator<< (ostream&, const ubigint&);
    private:
- //     using ubigvalue_t = unsigned long;
       using ubigvalue_t = vector<uint8_t>;
       ubigvalue_t uvalue {};
    public:
@@ -32,8 +31,7 @@ class ubigint {
       ubigint operator- (const ubigint&) const;
       ubigint operator* (const ubigint&) const;
       ubigint operator/ (const ubigint&) const;
-      ubigint operator% (const ubigint&) const;
-      void delete_leading_zeroes (ubigvalue_t&); 
+      ubigint operator% (const ubigint&) const; 
 
       bool operator== (const ubigint&) const;
       bool operator<  (const ubigint&) const;

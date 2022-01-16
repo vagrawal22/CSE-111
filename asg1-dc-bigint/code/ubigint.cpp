@@ -5,6 +5,7 @@
 #include <exception>
 #include <stack>
 #include <stdexcept>
+#include <string>
 using namespace std;
 
 #include "debug.h"
@@ -21,22 +22,134 @@ ubigint::ubigint (const string& that): uvalue(0) {
          throw invalid_argument ("ubigint::ubigint(" + that + ")");
       }
      // uvalue = uvalue * 10 + digit - '0';
-     uvalue.push_front(digit - '0');
+     //uvalue.push_back(digit - '0');
    }
-   delete_leading_zeroes(uvalue);
+   for(reverse_iterator r = that.rbegin(); r != that.rend(); ++r){
+      uvalue.push_back(*r - '0');
+   }
+   while(uvalue.size() > 0 and uvalue.back() == 0) uvalue.pop_back();
 }
 
-/*ubigint ubigint::operator+ (const ubigint& that) const {
-   DEBUGF ('u', *this << "+" << that);
-   ubigint result (uvalue + that.uvalue);
-   DEBUGF ('u', result);
+ubigint ubigint::operator+ (const ubigint& that) const {
+   ubigint result;
+   int carry = 0;
+   // This > That
+   if(this->uvalue.size() > that.uvalue.size()) {
+      for(uint8_t i = 0; i < this->uvalue.size(); i++) {
+         int sum = 0;
+         // If shorter vector is at the end
+         if(i >= that.uvalue.size()) {
+            sum = this->uvalue.at(i) + carry;
+         } else {
+            sum = this->uvalue.at(i) + that.uvalue.at(i) + carry;
+         }
+         carry = sum/10;
+         if(sum <= 9) {
+            result.uvalue.push_back(sum);
+         } else {
+            result.uvalue.push_back(sum % 10);
+         }
+      }
+      result.uvalue.push_back(carry);
+   // That > This
+   } else if (this->uvalue.size() < that.uvalue.size()) {
+      for(uint8_t i = 0; i < that.uvalue.size(); i++) {
+         int sum = 0;
+         // If shorter vector is at the end
+         if( i >= this->uvalue.size()) {
+            sum = that.uvalue.at(i) + carry;
+         } else {
+            sum = this->uvalue.at(i) + that.uvalue.at(i) + carry;
+         }
+         carry = sum/10;
+         if(sum <= 9) {
+            result.uvalue.push_back(sum);
+         } else {
+            result.uvalue.push_back(sum % 10);
+         }
+           
+      }
+      result.uvalue.push_back(carry);
+   } else { // Sizes are the same
+      for(uint8_t i = 0; i < this->uvalue.size(); i++) {
+         int sum = this->uvalue.at(i) + that.uvalue.at(i) + carry;
+         carry = sum/10;
+         if(sum <= 9) {
+            result.uvalue.push_back(sum);
+         } else {
+            result.uvalue.push_back(sum % 10);
+         }
+      }
+      result.uvalue.push_back(carry);
+   }
+   //DEBUGF ('u', *this << "+" << that);
+   //ubigint result (uvalue + that.uvalue);
+   //DEBUGF ('u', result);
+   while(result.uvalue.size() > 0 and result.uvalue.back() == 0) {
+      result.uvalue.pop_back();
+   }
    return result;
-}*/
+}
 
-/*ubigint ubigint::operator- (const ubigint& that) const {
+ubigint ubigint::operator- (const ubigint& that) const {
+   ubigint result;
    if (*this < that) throw domain_error ("ubigint::operator-(a<b)");
-   return ubigint (uvalue - that.uvalue);
-}*/
+
+   // This > That
+   if(this->uvalue.size() > that.uvalue.size()) {
+      int borrow = 0;
+      for(uint8_t i = 0; i < this->uvalue.size(); i++) {
+         int diff = 0;
+         if( i >= that.uvalue.size()) {
+            diff = this->uvalue.at(i) + borrow;
+         } else {
+            diff = this->uvalue.at(i) - that.uvalue.at(i) + borrow;
+         }
+         if(diff < 0) {
+            borrow = -1;
+            result.uvalue.push_back(diff + 10);
+         } else {
+            borrow = 0;
+            result.uvalue.push_back(diff);
+         }
+      }
+   // That > This
+   } else if (that.uvalue.size() > this->uvalue.size()) {
+      int borrow = 0;
+      for(uint8_t i = 0; i < that.uvalue.size(); i++) {
+         int diff = 0;
+         if( i >= this->uvalue.size()) {
+            diff = that.uvalue.at(i) + borrow;
+         } else {
+            diff = that.uvalue.at(i) - this->uvalue.at(i) + borrow;
+         }
+         if(diff < 0) {
+            borrow = -1;
+            result.uvalue.push_back(diff + 10);
+         } else {
+            borrow = 0;
+            result.uvalue.push_back(diff);
+         }
+      }
+   } else { // That == This
+      int borrow = 0;
+      for(uint8_t i = 0; i < this->uvalue.size(); i++) {
+         int diff = 0;
+         diff = that.uvalue.at(i) - this->uvalue.at(i) + borrow;
+         if(diff < 0) {
+            borrow = -1;
+            result.uvalue.push_back(diff + 10);        
+         } else {
+            borrow = 0;
+            result.uvalue.push_back(diff);
+         }
+      }
+   }
+   while(result.uvalue.size() > 0 and result.uvalue.back() == 0) {
+      result.uvalue.pop_back();
+   }
+   return result;
+}
 
 /*ubigint ubigint::operator* (const ubigint& that) const {
    return ubigint (uvalue * that.uvalue);
@@ -84,23 +197,36 @@ ubigint ubigint::operator/ (const ubigint& that) const {
 ubigint ubigint::operator% (const ubigint& that) const {
    return udivide (*this, that).remainder;
 }
-
+*/
 bool ubigint::operator== (const ubigint& that) const {
-   return uvalue == that.uvalue;
+   if(uvalue.size() != that.uvalue.size()) return false;
+   for(uint8_t i = 0; i < uvalue.size(); i++) {
+      if(uvalue.at(i) != that.uvalue.at(i)) return false;
+   }   
+
+   return true;
 }
 
+//Return true if this < that
+//Return false if that < this
 bool ubigint::operator< (const ubigint& that) const {
-   return uvalue < that.uvalue;
+   if(uvalue == that.uvalue) return false;
+   if(that.uvalue.size() > uvalue.size()) return true;
+   if(uvalue.size() > that.uvalue.size()) return false;
+
+   for(int8_t i = uvalue.size()-1; i >= 0; i--) {
+       if(uvalue.at(i) > that.uvalue.at(i)) return false;
+   }
+   return true;
 }
 
+/*
 void ubigint::print() const {
    DEBUGF ('p', this << " -> " << *this);
    cout << uvalue;
 }
 */
-void ubigint::delete_leading_zeroes(ubigvalue_t& that) {
-   while(that.size() > 0 && that.back() == 0) that.pop_back(); 
-}
+
 /*
 ostream& operator<< (ostream& out, const ubigint& that) { 
    return out << "ubigint(" << that.uvalue << ")";

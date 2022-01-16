@@ -4,6 +4,7 @@
 #include <exception>
 #include <stack>
 #include <stdexcept>
+#include <vector>
 using namespace std;
 
 #include "bigint.h"
@@ -30,61 +31,69 @@ bigint bigint::operator- () const {
 }
 
 bigint bigint::operator+ (const bigint& that) const {
-   ubigint result;
-   if(this.is_negative == that.is_negative){
-       result {uvalue + that.uvalue};
-       result.is_negative = this.is_negative;
+   bigint result;
+
+   //Signs are the same
+   if(this->is_negative == that.is_negative) {
+       result.uvalue = uvalue + that.uvalue;
+       result.is_negative = this->is_negative;
+   //Signs are different
    }else{
-       if(this.is_negative){
-          result {that.uvalue - uvalue};
+       //This is negative, that is positive
+       if(this->is_negative && that.is_negative == false){
+          result.uvalue = that.uvalue - uvalue;
           result.is_negative = that.is_negative;
+       //That is negative, this is positive
        }else{     
-          result {uvalue - that.uvalue};
-          result.is_negative = this.is_negative;
+          result.uvalue = uvalue - that.uvalue;
+          result.is_negative = this->is_negative;
        }
    }
    return result;
 }
 
 bigint bigint::operator- (const bigint& that) const {
-   ubigint result;
-   if(this.is_negative != that.is_negative){
-      result {uvalue + that.uvalue};
-      result.is_negative = this.is_negative;
+   bigint result;
+   //Signs are different
+   if(this->is_negative != that.is_negative){   // CHECK!
+      result.uvalue = uvalue + that.uvalue;
+      result.is_negative = this->is_negative;
+   //Signs are same
    }else{
-      if(this.is_negative){
-         if(this.uvalue.size() > that.uvalue.size()){
-            result {that.uvalue - uvalue};
-         }else if(that.uvalue.size() > this.uvalue.size()){
-            result {uvalue - that.uvalue};
+      //Both are positive
+      if(this->is_negative == false && that.is_negative == false){
+         //This size > that size
+         //Left is larger
+         //Right is smaller
+         if(that.uvalue < this->uvalue){
+            result.uvalue = uvalue - that.uvalue;
+            result.is_negative = this->is_negative;
+         // That size > this size
+         }else if(this->uvalue < that.uvalue){
+            result.uvalue = that.uvalue - uvalue;
+            result.is_negative = that.is_negative;
+         //This size == that size
          }else{
-            if(is_larger(that)){
-               result {uvalue - that.uvalue};
-            }else{
-               result {that.uvalue - uvalue}; 
-            }
-         }
-         if(result.size() == 0){
+            result.uvalue = that.uvalue - uvalue;
             result.is_negative = false;
-         }else{
-            result.is_negative = true;
          }
+      //Both are negative
       }else{
-         if(this.uvalue.size() > that.uvalue.size(){
-            result {uvalue - that.uvalue};        
-         }else if(that.uvalue.size() > this.uvalue.size()){
-            result {that.uvalue - uvalue};
+         // This size > that size
+         if(that.uvalue < this->uvalue){
+            result.uvalue = uvalue - that.uvalue;
+            result.is_negative = this->is_negative; 
+         // That size > this size       
+         }else if(this->uvalue < that.uvalue){
+            result.uvalue = that.uvalue - uvalue;
+            result.is_negative = that.is_negative;
+         // This size == that size
          }else{
-            if(is_larger(that)){
-               result {that.uvalue - uvalue};
-            }else{
-               result {uvalue - that.uvalue};
-            }
+            result.uvalue = that.uvalue - uvalue;
+            result.is_negative = false;
          }
-         result.is_negative = false;
       }
    }
-   ubigint result {uvalue - that.uvalue};
    return result;
 }
 
@@ -109,24 +118,16 @@ bool bigint::operator== (const bigint& that) const {
 
 bool bigint::operator< (const bigint& that) const {
    if (is_negative != that.is_negative) return is_negative;
-   return is_negative ? uvalue > that.uvalue
-                      : uvalue < that.uvalue;
-}
 
-//returns true if that is larger than this value
-//returns false if this is larger than that value
-bool bigint::is_larger(const bigint& that) const {
-   int vec_size = this.uvalue.size() - 1;
-   for(int i = vec_size; i >= 0; i--){
-      if(uvalue[i] != that.uvalue[i]){
-         return that.uvalue[i] > uvalue[i];
-      }
+   //Both negative
+   if(is_negative && that.is_negative) {
+      return !(uvalue < that.uvalue);
+   } else { // Both positive
+      return uvalue < that.uvalue;
    }
-   return false;
 }
 
-
-void bigint::print() const {
+/*void bigint::print() const {
    DEBUGF ('p', this << " -> " << *this);
    if (is_negative) cout << "-";
    uvalue.print();
@@ -135,5 +136,4 @@ void bigint::print() const {
 ostream& operator<< (ostream& out, const bigint& that) {
    return out << "bigint(" << (that.is_negative ? "-" : "+")
               << "," << that.uvalue << ")";
-}
-
+}*/
