@@ -98,7 +98,13 @@ bigint bigint::operator- (const bigint& that) const {
 }
 
 bigint bigint::operator* (const bigint& that) const {
-   bigint result {uvalue * that.uvalue};
+   bigint result;
+   result.uvalue = uvalue * that.uvalue;
+   if(this->is_negative || that.is_negative){
+      result.is_negative = true;
+   }else{
+      result.is_negative = false;
+   }
    return result;
 }
 
@@ -127,7 +133,7 @@ bool bigint::operator< (const bigint& that) const {
    }
 }
 
-/*void bigint::print() const {
+void bigint::print() const {
    DEBUGF ('p', this << " -> " << *this);
    if (is_negative) cout << "-";
    uvalue.print();
@@ -136,4 +142,4 @@ bool bigint::operator< (const bigint& that) const {
 ostream& operator<< (ostream& out, const bigint& that) {
    return out << "bigint(" << (that.is_negative ? "-" : "+")
               << "," << that.uvalue << ")";
-}*/
+}

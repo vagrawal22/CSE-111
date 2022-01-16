@@ -151,19 +151,55 @@ ubigint ubigint::operator- (const ubigint& that) const {
    return result;
 }
 
-/*ubigint ubigint::operator* (const ubigint& that) const {
-   return ubigint (uvalue * that.uvalue);
-}*/
+ubigint ubigint::operator* (const ubigint& that) const {
+   ubigint result {this->uvalue.size() + that.uvalue.size()};
+   
+   for(uint8_t i = 0; i < this->uvalue.size(); i++){
+      int carry = 0;
+      for(uint8_t j = 0; j < that.uvalue.size(); j++){
+         int digit = result.uvalue.at(i + j) + this->uvalue.at(i)
+                                      * that.uvalue.at(j) + carry;
+         result.uvalue.at(i + j) = digit % 10;
+         carry = digit / 10;
+      }
+      result.uvalue.at(i + that.uvalue.size()) = carry;
+   }
+   return result;
+}
 
-/*void ubigint::multiply_by_2() {
-   uvalue *= 2;
-}*/
+void ubigint::multiply_by_2() {
 
-/*void ubigint::divide_by_2() {
-   uvalue /= 2;
-}*/
+   int carry = 0;
+   for(uint8_t i = 0; i < this->uvalue.size(); i++){
+      int product = 0;
+      product = ( this->uvalue.at(i) * 2) + carry ;
+      carry = product / 10;
+      if(product <= 9){
+         this->uvalue.at(i) = product;
+      }else{
+         this->uvalue.at(i) = product % 10;
+      }     
+   }
+   if(carry == 1){
+      this->uvalue.push_back(carry);
+   }
+}
 
-/*
+void ubigint::divide_by_2() {
+   
+   for(uint8_t i = 0; i < this->uvalue.size() - 1; i++){
+      this->uvalue.at(i) /= 2;
+      if(this->uvalue.at(i + 1) % 2 != 0){
+         this->uvalue.at(i) += 5;
+      }
+   }
+   this->uvalue.at(this->uvalue.size() - 1) /= 2;
+   while(this->uvalue.size() > 0 && this->uvalue.back() == 0){
+      this->uvalue.pop_back();
+   }
+}
+
+
 struct quo_rem { ubigint quotient; ubigint remainder; };
 quo_rem udivide (const ubigint& dividend, const ubigint& divisor_) {
    // NOTE: udivide is a non-member function.
@@ -188,8 +224,8 @@ quo_rem udivide (const ubigint& dividend, const ubigint& divisor_) {
    DEBUGF ('/', "quotient = " << quotient);
    DEBUGF ('/', "remainder = " << remainder);
    return {.quotient = quotient, .remainder = remainder};
-}*/
-/*
+}
+
 ubigint ubigint::operator/ (const ubigint& that) const {
    return udivide (*this, that).quotient;
 }
@@ -197,7 +233,7 @@ ubigint ubigint::operator/ (const ubigint& that) const {
 ubigint ubigint::operator% (const ubigint& that) const {
    return udivide (*this, that).remainder;
 }
-*/
+
 bool ubigint::operator== (const ubigint& that) const {
    if(uvalue.size() != that.uvalue.size()) return false;
    for(uint8_t i = 0; i < uvalue.size(); i++) {
@@ -220,15 +256,24 @@ bool ubigint::operator< (const ubigint& that) const {
    return true;
 }
 
-/*
+
 void ubigint::print() const {
    DEBUGF ('p', this << " -> " << *this);
-   cout << uvalue;
+   string result;
+   for(int8_t i = this->uvalue.size() - 1; i >= 0; i--){
+      result.append(to_string(this->uvalue.at(i)));
+   }
+   cout << result;  
 }
-*/
 
-/*
+
+
 ostream& operator<< (ostream& out, const ubigint& that) { 
-   return out << "ubigint(" << that.uvalue << ")";
-}*/
+   
+   string result;
+   for(int8_t i = that.uvalue.size() - 1; i >= 0; i--){
+      result.append(to_string(that.uvalue.at(i)));
+   }
+   return out << "ubigint(" << result << ")"; 
+}
 
