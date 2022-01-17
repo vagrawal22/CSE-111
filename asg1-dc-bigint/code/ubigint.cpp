@@ -152,7 +152,12 @@ ubigint ubigint::operator- (const ubigint& that) const {
 }
 
 ubigint ubigint::operator* (const ubigint& that) const {
-   ubigint result {this->uvalue.size() + that.uvalue.size()};
+   ubigint result;   
+  
+   for(uint8_t i = 0; i < this->uvalue.size()
+                   + that.uvalue.size(); i++){
+      result.uvalue.push_back(0);
+   }
    
    for(uint8_t i = 0; i < this->uvalue.size(); i++){
       int carry = 0;
@@ -164,6 +169,10 @@ ubigint ubigint::operator* (const ubigint& that) const {
       }
       result.uvalue.at(i + that.uvalue.size()) = carry;
    }
+   while(result.uvalue.size() > 0 && result.uvalue.back() == 0){
+      result.uvalue.pop_back();
+   }
+   
    return result;
 }
 
@@ -259,11 +268,15 @@ bool ubigint::operator< (const ubigint& that) const {
 
 void ubigint::print() const {
    DEBUGF ('p', this << " -> " << *this);
-   string result;
-   for(int8_t i = this->uvalue.size() - 1; i >= 0; i--){
-      result.append(to_string(this->uvalue.at(i)));
-   }
-   cout << result;  
+   int counter = 0;
+   for(int i = this->uvalue.size() - 1; i >= 0; i--){
+      cout << to_string(this->uvalue.at(i));
+      counter++;
+      if(counter == 69){
+         cout << "\\" << endl;
+         counter = 0;
+      }
+   } 
 }
 
 
