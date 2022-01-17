@@ -109,7 +109,8 @@ bigint bigint::operator* (const bigint& that) const {
 }
 
 bigint bigint::operator/ (const bigint& that) const {
-   bigint result {uvalue / that.uvalue};
+   bigint result;
+   result.uvalue = uvalue / that.uvalue;
    return result;
 }
 

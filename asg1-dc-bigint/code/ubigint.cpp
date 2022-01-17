@@ -11,8 +11,13 @@ using namespace std;
 #include "debug.h"
 #include "ubigint.h"
 
-ubigint::ubigint (unsigned long that): uvalue (that) {
+ubigint::ubigint (unsigned long that): uvalue() {
  //  DEBUGF ('~', this << " -> " << uvalue)
+   string result = to_string(that);
+   for(reverse_iterator r = result.rbegin(); r != result.rend(); ++r){
+      uvalue.push_back(*r - '0');
+   }
+   while(uvalue.size() > 0 and uvalue.back() == 0) uvalue.pop_back(); 
 }
 
 ubigint::ubigint (const string& that): uvalue(0) {
@@ -21,8 +26,6 @@ ubigint::ubigint (const string& that): uvalue(0) {
       if (not isdigit (digit)) {
          throw invalid_argument ("ubigint::ubigint(" + that + ")");
       }
-     // uvalue = uvalue * 10 + digit - '0';
-     //uvalue.push_back(digit - '0');
    }
    for(reverse_iterator r = that.rbegin(); r != that.rend(); ++r){
       uvalue.push_back(*r - '0');
@@ -179,6 +182,7 @@ ubigint ubigint::operator* (const ubigint& that) const {
 void ubigint::multiply_by_2() {
 
    int carry = 0;
+   
    for(uint8_t i = 0; i < this->uvalue.size(); i++){
       int product = 0;
       product = ( this->uvalue.at(i) * 2) + carry ;
@@ -194,8 +198,8 @@ void ubigint::multiply_by_2() {
    }
 }
 
-void ubigint::divide_by_2() {
-   
+void ubigint::divide_by_2() { 
+
    for(uint8_t i = 0; i < this->uvalue.size() - 1; i++){
       this->uvalue.at(i) /= 2;
       if(this->uvalue.at(i + 1) % 2 != 0){
@@ -203,6 +207,7 @@ void ubigint::divide_by_2() {
       }
    }
    this->uvalue.at(this->uvalue.size() - 1) /= 2;
+   
    while(this->uvalue.size() > 0 && this->uvalue.back() == 0){
       this->uvalue.pop_back();
    }
@@ -215,21 +220,34 @@ quo_rem udivide (const ubigint& dividend, const ubigint& divisor_) {
    ubigint divisor {divisor_};
    ubigint zero {0};
    if (divisor == zero) throw domain_error ("udivide by zero");
-   ubigint power_of_2 {1};
+   ubigint power_of_2 {1}; 
    ubigint quotient {0};
    ubigint remainder {dividend}; // left operand, dividend
    while (divisor < remainder) {
       divisor.multiply_by_2();
       power_of_2.multiply_by_2();
+      cout << "divisor: " << divisor << endl;
+      cout << "power_of_2: " << power_of_2 << endl;
+      cout << endl;
    }
-   while (power_of_2 > zero) {
+   cout << endl; 
+   while (power_of_2 > zero) { 
+      //cout << "quotient: " << quotient << endl;
+      //cout << "remainder: " << remainder << endl;
       if (divisor <= remainder) {
          remainder = remainder - divisor;
          quotient = quotient + power_of_2;
       }
       divisor.divide_by_2();
       power_of_2.divide_by_2();
+      cout << "divisor: " << divisor << endl;
+      cout << "power_of_2: " << power_of_2 << endl;
+      cout << "quotient: " << quotient << endl;
+      cout << "remainder: " << remainder << endl;
+      cout << endl;
    }
+   //cout << "quotient: " << quotient << endl;
+   //cout << "remainder: " << remainder << endl;
    DEBUGF ('/', "quotient = " << quotient);
    DEBUGF ('/', "remainder = " << remainder);
    return {.quotient = quotient, .remainder = remainder};
@@ -256,9 +274,12 @@ bool ubigint::operator== (const ubigint& that) const {
 //Return false if that < this
 bool ubigint::operator< (const ubigint& that) const {
    if(uvalue == that.uvalue) return false;
-   if(that.uvalue.size() > uvalue.size()) return true;
-   if(uvalue.size() > that.uvalue.size()) return false;
-
+   if(that.uvalue.size() > uvalue.size()){
+       return true;
+   }
+   if(uvalue.size() > that.uvalue.size()){
+       return false;
+   }
    for(int8_t i = uvalue.size()-1; i >= 0; i--) {
        if(uvalue.at(i) > that.uvalue.at(i)) return false;
    }
