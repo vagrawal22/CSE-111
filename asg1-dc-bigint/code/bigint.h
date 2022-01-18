@@ -1,3 +1,5 @@
+// -- Vani Agrawal (vagrawa3@ucsc.edu)
+// -- Pamela Cheema (pacheema@ucsc.edu)
 // $Id: bigint.h,v 1.3 2022-01-07 17:55:54-08 - - $
 
 #ifndef BIGINT_H

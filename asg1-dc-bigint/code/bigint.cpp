@@ -1,3 +1,5 @@
+// -- Vani Agrawal (vagrawa3@ucsc.edu)
+// -- Pamela Cheema (pacheema@ucsc.edu)
 // $Id: bigint.cpp,v 1.2 2021-12-28 14:11:26-08 - - $
 
 #include <cstdlib>
@@ -31,13 +33,16 @@ bigint bigint::operator- () const {
 }
 
 bigint bigint::operator+ (const bigint& that) const {
-   bigint result;
+   bigint result; // Stores result of sum
 
    //Signs are the same
+   //If signs are the same, result sign = sign of either value
    if(this->is_negative == that.is_negative) {
        result.uvalue = uvalue + that.uvalue;
        result.is_negative = this->is_negative;
    //Signs are different
+   //If signs are different, result sign = sign of larger value
+   //Result = positive value - negative value
    }else{
        //This is negative, that is positive
        if(this->is_negative && that.is_negative == false){
@@ -53,12 +58,16 @@ bigint bigint::operator+ (const bigint& that) const {
 }
 
 bigint bigint::operator- (const bigint& that) const {
-   bigint result;
+   bigint result; //Stores result of difference
+
    //Signs are different
-   if(this->is_negative != that.is_negative){   // CHECK!
+   //If signs are different, result sign = sign of left number
+   if(this->is_negative != that.is_negative){
       result.uvalue = uvalue + that.uvalue;
       result.is_negative = this->is_negative;
    //Signs are same
+   //If signs are same, result sign = sign of left number if larger
+   //Otherwise, result sign = opposite of right number
    }else{
       //Both are positive
       if(this->is_negative == false && that.is_negative == false){
@@ -71,7 +80,7 @@ bigint bigint::operator- (const bigint& that) const {
          // That size > this size
          }else if(this->uvalue < that.uvalue){
             result.uvalue = that.uvalue - uvalue;
-            result.is_negative = that.is_negative;
+            result.is_negative = !(that.is_negative);
          //This size == that size
          }else{
             result.uvalue = that.uvalue - uvalue;
@@ -86,7 +95,7 @@ bigint bigint::operator- (const bigint& that) const {
          // That size > this size       
          }else if(this->uvalue < that.uvalue){
             result.uvalue = that.uvalue - uvalue;
-            result.is_negative = that.is_negative;
+            result.is_negative = !(this->is_negative);
          // This size == that size
          }else{
             result.uvalue = that.uvalue - uvalue;
@@ -98,34 +107,60 @@ bigint bigint::operator- (const bigint& that) const {
 }
 
 bigint bigint::operator* (const bigint& that) const {
-   bigint result;
-   result.uvalue = uvalue * that.uvalue;
-   if(this->is_negative || that.is_negative){
+   bigint result; //Stores result of product
+   result.uvalue = uvalue * that.uvalue; 
+   //If either number is negative, result sign = negative
+   //Else, result sign = positive
+   if(this->is_negative != that.is_negative){
       result.is_negative = true;
    }else{
       result.is_negative = false;
    }
+   //If result = 0, result sign = positive
+   if(result.uvalue == 0) result.is_negative = false;
    return result;
 }
 
 bigint bigint::operator/ (const bigint& that) const {
-   bigint result;
-   result.uvalue = uvalue / that.uvalue;
+   bigint result; //Stores result of quotient
+   result.uvalue = uvalue / that.uvalue;  
+   //If either number is negative, result sign = negative
+   //Else, result sign = positive
+   if(this->is_negative != that.is_negative) {
+      result.is_negative = true;
+   } else {
+      result.is_negative = false;
+   }
+   //If result = 0, result sign = positive
+   if(result.uvalue == 0) result.is_negative = false;
    return result;
 }
 
 bigint bigint::operator% (const bigint& that) const {
-   bigint result {uvalue % that.uvalue};
+   bigint result; //Stores result of remainder
+   result.uvalue = uvalue % that.uvalue;
+   //If either number is negative, result sign = negative
+   //Else, result sign = positive
+   if(this->is_negative || that.is_negative) {
+      result.is_negative = true;
+   } else {
+      result.is_negative = false;
+   }
+   //If result = 0, result sign = positive
+   if(result.uvalue == 0) result.is_negative = false; 
    return result;
 }
 
 bool bigint::operator== (const bigint& that) const {
+   //Returns true if signs are the same
+   //Returns false if signs are different
    return is_negative == that.is_negative and uvalue == that.uvalue;
 }
 
+//Returns true if this < that
+//Returns false if that < this
 bool bigint::operator< (const bigint& that) const {
    if (is_negative != that.is_negative) return is_negative;
-
    //Both negative
    if(is_negative && that.is_negative) {
       return !(uvalue < that.uvalue);
