@@ -1,3 +1,5 @@
+// -- Vani Agrawal (vagrawa3@ucsc.edu)
+// -- Pamela Cheema (pacheema@ucsc.edu)
 // $Id: relops.h,v 1.2 2022-01-11 12:06:50-08 - - $
 
 //

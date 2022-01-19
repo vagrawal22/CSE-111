@@ -1,3 +1,5 @@
+// -- Vani Agrawal (vagrawa3@ucsc.edu)
+// -- Pamela Cheema (pacheema@ucsc.edu)
 // $Id: main.cpp,v 1.2 2021-12-28 14:11:26-08 - - $
 
 #include <cassert>

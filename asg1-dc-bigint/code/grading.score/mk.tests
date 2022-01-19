@@ -11,12 +11,14 @@ ulimit -f 32
 ulimit -t 120
 
 PROG=./ydc
+PROG1=dc
 
 for test in test[0-9]-*.ydc
 do
    echo Testing $test ...
    $PROG <$test 1>$test.ydc.out 2>&1
    echo status = $? >$test.status
+   $PROG1 <$test 1>$test.dc.out 2>&1
    diff $test.ydc.out $test.dc.out >$test.diffs
 done
 

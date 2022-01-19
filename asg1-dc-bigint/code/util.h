@@ -1,3 +1,5 @@
+// -- Vani Agrawal (vagrawa3@ucsc.edu)
+// -- Pamela Cheema (pacheema@ucsc.edu)
 // $Id: util.h,v 1.1 2021-12-28 13:54:01-08 - - $
 
 //

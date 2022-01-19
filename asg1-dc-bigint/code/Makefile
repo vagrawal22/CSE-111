@@ -1,3 +1,5 @@
+# -- Vani Agrawal (vagrawa3@ucsc.edu)
+# -- Pamela Cheema (pacheema@ucsc.edu)
 # $Id: Makefile,v 1.2 2022-01-05 02:54:32-08 - - $
 
 MKFILE      = Makefile
