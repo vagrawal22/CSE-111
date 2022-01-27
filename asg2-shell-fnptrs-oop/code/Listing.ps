@@ -3,7 +3,7 @@
 %%Title: ./Listing.ps
 %%For: Wesley Mackey
 %%Creator: GNU Enscript 1.6.6
-%%CreationDate: Fri Jan 14 18:51:07 2022
+%%CreationDate: Wed Jan 26 16:49:42 2022
 %%Orientation: Portrait
 %%Pages: (atend)
 %%DocumentMedia: Letter 612 792 0 () ()
@@ -533,11 +533,11 @@ _S
 /ftail (commands.h) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/1) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -681,11 +681,11 @@ _S
 /ftail (commands.cpp) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/3) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -694,7 +694,7 @@ column_borders
 do_header
 32.4 694 M (1:) s
 52.2 694 M
-(// $Id: commands.cpp,v 1.23 2022-01-14 18:48:50-08 - - $) s
+(// $Id: commands.cpp,v 1.26 2022-01-26 16:10:27-08 - - $) s
 32.4 682 M (2:) s
 32.4 670 M (3:) s
 52.2 670 M
@@ -818,11 +818,11 @@ _S
 /ftail (commands.cpp) def
 % User defined strings:
 /pagenumstr (2) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/3) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -899,21 +899,39 @@ do_header
 (   DEBUGF \('c', words\);) s
 25.8 382 M (69:) s
 52.2 382 M
-(}) s
+(   DEBUGS \('l', ) s
 25.8 370 M (70:) s
+52.2 370 M
+(      auto dirents = state.get_root\(\)->get_dirents\(\);) s
 25.8 358 M (71:) s
 52.2 358 M
-(void fn_lsr \(inode_state& state, const wordvec& words\) {) s
+(      for \(const auto& entry: dirents\) {) s
 25.8 346 M (72:) s
 52.2 346 M
-(   DEBUGF \('c', state\);) s
+(         cerr << "\\"" << entry.first << "\\"->" << entry.second << endl;) s
 25.8 334 M (73:) s
 52.2 334 M
-(   DEBUGF \('c', words\);) s
+(      }) s
 25.8 322 M (74:) s
 52.2 322 M
-(}) s
+(    \);) s
 25.8 310 M (75:) s
+52.2 310 M
+(}) s
+25.8 298 M (76:) s
+25.8 286 M (77:) s
+52.2 286 M
+(void fn_lsr \(inode_state& state, const wordvec& words\) {) s
+25.8 274 M (78:) s
+52.2 274 M
+(   DEBUGF \('c', state\);) s
+25.8 262 M (79:) s
+52.2 262 M
+(   DEBUGF \('c', words\);) s
+25.8 250 M (80:) s
+52.2 250 M
+(}) s
+25.8 238 M (81:) s
 _R
 S
 %%Page: (3) 4
@@ -926,96 +944,96 @@ _S
 /ftail (commands.cpp) def
 % User defined strings:
 /pagenumstr (3) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/3) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
 %%EndPageSetup
 column_borders
 do_header
-25.8 694 M (76:) s
-25.8 682 M (77:) s
+25.8 694 M (82:) s
+25.8 682 M (83:) s
 52.2 682 M
 (void fn_make \(inode_state& state, const wordvec& words\) {) s
-25.8 670 M (78:) s
+25.8 670 M (84:) s
 52.2 670 M
 (   DEBUGF \('c', state\);) s
-25.8 658 M (79:) s
+25.8 658 M (85:) s
 52.2 658 M
 (   DEBUGF \('c', words\);) s
-25.8 646 M (80:) s
+25.8 646 M (86:) s
 52.2 646 M
 (}) s
-25.8 634 M (81:) s
-25.8 622 M (82:) s
+25.8 634 M (87:) s
+25.8 622 M (88:) s
 52.2 622 M
 (void fn_mkdir \(inode_state& state, const wordvec& words\) {) s
-25.8 610 M (83:) s
+25.8 610 M (89:) s
 52.2 610 M
 (   DEBUGF \('c', state\);) s
-25.8 598 M (84:) s
+25.8 598 M (90:) s
 52.2 598 M
 (   DEBUGF \('c', words\);) s
-25.8 586 M (85:) s
+25.8 586 M (91:) s
 52.2 586 M
 (}) s
-25.8 574 M (86:) s
-25.8 562 M (87:) s
+25.8 574 M (92:) s
+25.8 562 M (93:) s
 52.2 562 M
 (void fn_prompt \(inode_state& state, const wordvec& words\) {) s
-25.8 550 M (88:) s
+25.8 550 M (94:) s
 52.2 550 M
 (   DEBUGF \('c', state\);) s
-25.8 538 M (89:) s
+25.8 538 M (95:) s
 52.2 538 M
 (   DEBUGF \('c', words\);) s
-25.8 526 M (90:) s
+25.8 526 M (96:) s
 52.2 526 M
 (}) s
-25.8 514 M (91:) s
-25.8 502 M (92:) s
+25.8 514 M (97:) s
+25.8 502 M (98:) s
 52.2 502 M
 (void fn_pwd \(inode_state& state, const wordvec& words\) {) s
-25.8 490 M (93:) s
+25.8 490 M (99:) s
 52.2 490 M
 (   DEBUGF \('c', state\);) s
-25.8 478 M (94:) s
+19.2 478 M (100:) s
 52.2 478 M
 (   DEBUGF \('c', words\);) s
-25.8 466 M (95:) s
+19.2 466 M (101:) s
 52.2 466 M
 (}) s
-25.8 454 M (96:) s
-25.8 442 M (97:) s
+19.2 454 M (102:) s
+19.2 442 M (103:) s
 52.2 442 M
 (void fn_rm \(inode_state& state, const wordvec& words\) {) s
-25.8 430 M (98:) s
+19.2 430 M (104:) s
 52.2 430 M
 (   DEBUGF \('c', state\);) s
-25.8 418 M (99:) s
+19.2 418 M (105:) s
 52.2 418 M
 (   DEBUGF \('c', words\);) s
-19.2 406 M (100:) s
+19.2 406 M (106:) s
 52.2 406 M
 (}) s
-19.2 394 M (101:) s
-19.2 382 M (102:) s
+19.2 394 M (107:) s
+19.2 382 M (108:) s
 52.2 382 M
 (void fn_rmr \(inode_state& state, const wordvec& words\) {) s
-19.2 370 M (103:) s
+19.2 370 M (109:) s
 52.2 370 M
 (   DEBUGF \('c', state\);) s
-19.2 358 M (104:) s
+19.2 358 M (110:) s
 52.2 358 M
 (   DEBUGF \('c', words\);) s
-19.2 346 M (105:) s
+19.2 346 M (111:) s
 52.2 346 M
 (}) s
-19.2 334 M (106:) s
+19.2 334 M (112:) s
 _R
 S
 %%Page: (1) 5
@@ -1028,11 +1046,11 @@ _S
 /ftail (debug.h) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/2) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -1131,11 +1149,11 @@ _S
 /ftail (debug.h) def
 % User defined strings:
 /pagenumstr (2) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/2) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -1242,11 +1260,11 @@ _S
 /ftail (debug.cpp) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/1) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -1352,11 +1370,11 @@ _S
 /ftail (file_sys.h) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
-/pagecountstr (/4) def
-/modtimestr (18:51:01) def
+/moddatestr (01/26/22) def
+/pagecountstr (/5) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -1365,7 +1383,7 @@ column_borders
 do_header
 32.4 694 M (1:) s
 52.2 694 M
-(// $Id: file_sys.h,v 1.11 2021-12-20 12:55:34-08 - - $) s
+(// $Id: file_sys.h,v 1.13 2022-01-26 16:10:48-08 - - $) s
 32.4 682 M (2:) s
 32.4 670 M (3:) s
 52.2 670 M
@@ -1427,8 +1445,14 @@ do_header
 (using base_file_ptr = shared_ptr<base_file>;) s
 25.8 406 M (25:) s
 52.2 406 M
-(ostream& operator<< \(ostream&, file_type\);) s
+(using directory_entries = map<string,inode_ptr>;) s
 25.8 394 M (26:) s
+52.2 394 M
+(using dirent_type = directory_entries::value_type;) s
+25.8 382 M (27:) s
+52.2 382 M
+(ostream& operator<< \(ostream&, file_type\);) s
+25.8 370 M (28:) s
 _R
 S
 %%Page: (2) 9
@@ -1441,151 +1465,157 @@ _S
 /ftail (file_sys.h) def
 % User defined strings:
 /pagenumstr (2) def
-/moddatestr (01/14/22) def
-/pagecountstr (/4) def
-/modtimestr (18:51:01) def
+/moddatestr (01/26/22) def
+/pagecountstr (/5) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
 %%EndPageSetup
 column_borders
 do_header
-25.8 694 M (27:) s
-25.8 682 M (28:) s
+25.8 694 M (29:) s
+25.8 682 M (30:) s
 52.2 682 M
 (// inode_state -) s
-25.8 670 M (29:) s
+25.8 670 M (31:) s
 52.2 670 M
 (//    A small convenient class to maintain the state of the simulated) s
-25.8 658 M (30:) s
+25.8 658 M (32:) s
 52.2 658 M
 (//    process:  the root \(/\), the current directory \(.\), and the) s
-25.8 646 M (31:) s
+25.8 646 M (33:) s
 52.2 646 M
 (//    prompt.) s
-25.8 634 M (32:) s
-25.8 622 M (33:) s
+25.8 634 M (34:) s
+25.8 622 M (35:) s
 52.2 622 M
 (class inode_state {) s
-25.8 610 M (34:) s
+25.8 610 M (36:) s
 52.2 610 M
 (   friend class inode;) s
-25.8 598 M (35:) s
+25.8 598 M (37:) s
 52.2 598 M
 (   friend ostream& operator<< \(ostream& out, const inode_state&\);) s
-25.8 586 M (36:) s
+25.8 586 M (38:) s
 52.2 586 M
 (   private:) s
-25.8 574 M (37:) s
+25.8 574 M (39:) s
 52.2 574 M
 (      inode_ptr root {nullptr};) s
-25.8 562 M (38:) s
+25.8 562 M (40:) s
 52.2 562 M
 (      inode_ptr cwd {nullptr};) s
-25.8 550 M (39:) s
+25.8 550 M (41:) s
 52.2 550 M
 (      string prompt_ {"% "};) s
-25.8 538 M (40:) s
+25.8 538 M (42:) s
 52.2 538 M
 (   public:) s
-25.8 526 M (41:) s
+25.8 526 M (43:) s
 52.2 526 M
 (      inode_state \(const inode_state&\) = delete; // copy ctor) s
-25.8 514 M (42:) s
+25.8 514 M (44:) s
 52.2 514 M
 (      inode_state& operator= \(const inode_state&\) = delete; // op=) s
-25.8 502 M (43:) s
+25.8 502 M (45:) s
 52.2 502 M
 (      inode_state\(\);) s
-25.8 490 M (44:) s
+25.8 490 M (46:) s
 52.2 490 M
 (      const string& prompt\(\) const;) s
-25.8 478 M (45:) s
+25.8 478 M (47:) s
 52.2 478 M
 (      void prompt \(const string&\);) s
-25.8 466 M (46:) s
+25.8 466 M (48:) s
 52.2 466 M
+(      const inode_ptr get_root\(\) const { return root; }) s
+25.8 454 M (49:) s
+52.2 454 M
 (};) s
-25.8 454 M (47:) s
-25.8 442 M (48:) s
-52.2 442 M
-(// class inode -) s
-25.8 430 M (49:) s
+25.8 442 M (50:) s
+25.8 430 M (51:) s
 52.2 430 M
-(// inode ctor -) s
-25.8 418 M (50:) s
+(// class inode -) s
+25.8 418 M (52:) s
 52.2 418 M
-(//    Create a new inode of the given type.) s
-25.8 406 M (51:) s
+(// inode ctor -) s
+25.8 406 M (53:) s
 52.2 406 M
-(// get_inode_nr -) s
-25.8 394 M (52:) s
+(//    Create a new inode of the given type.) s
+25.8 394 M (54:) s
 52.2 394 M
-(//    Retrieves the serial number of the inode.  Inode numbers are) s
-25.8 382 M (53:) s
+(// get_inode_nr -) s
+25.8 382 M (55:) s
 52.2 382 M
-(//    allocated in sequence by small integer.) s
-25.8 370 M (54:) s
+(//    Retrieves the serial number of the inode.  Inode numbers are) s
+25.8 370 M (56:) s
 52.2 370 M
-(// size -) s
-25.8 358 M (55:) s
+(//    allocated in sequence by small integer.) s
+25.8 358 M (57:) s
 52.2 358 M
-(//    Returns the size of an inode.  For a directory, this is the) s
-25.8 346 M (56:) s
+(// size -) s
+25.8 346 M (58:) s
 52.2 346 M
-(//    number of dirents.  For a text file, the number of characters) s
-25.8 334 M (57:) s
+(//    Returns the size of an inode.  For a directory, this is the) s
+25.8 334 M (59:) s
 52.2 334 M
-(//    when printed \(the sum of the lengths of each word, plus the) s
-25.8 322 M (58:) s
+(//    number of dirents.  For a text file, the number of characters) s
+25.8 322 M (60:) s
 52.2 322 M
-(//    number of words.) s
-25.8 310 M (59:) s
+(//    when printed \(the sum of the lengths of each word, plus the) s
+25.8 310 M (61:) s
 52.2 310 M
+(//    number of words.) s
+25.8 298 M (62:) s
+52.2 298 M
 (//    ) s
-25.8 298 M (60:) s
-25.8 286 M (61:) s
-52.2 286 M
-(class inode {) s
-25.8 274 M (62:) s
+25.8 286 M (63:) s
+25.8 274 M (64:) s
 52.2 274 M
-(   friend class inode_state;) s
-25.8 262 M (63:) s
+(class inode {) s
+25.8 262 M (65:) s
 52.2 262 M
-(   private:) s
-25.8 250 M (64:) s
+(   friend class inode_state;) s
+25.8 250 M (66:) s
 52.2 250 M
-(      static size_t next_inode_nr;) s
-25.8 238 M (65:) s
+(   private:) s
+25.8 238 M (67:) s
 52.2 238 M
-(      size_t inode_nr;) s
-25.8 226 M (66:) s
+(      static size_t next_inode_nr;) s
+25.8 226 M (68:) s
 52.2 226 M
-(      base_file_ptr contents;) s
-25.8 214 M (67:) s
+(      size_t inode_nr;) s
+25.8 214 M (69:) s
 52.2 214 M
-(   public:) s
-25.8 202 M (68:) s
+(      base_file_ptr contents;) s
+25.8 202 M (70:) s
 52.2 202 M
-(      inode\(\) = delete;) s
-25.8 190 M (69:) s
+(   public:) s
+25.8 190 M (71:) s
 52.2 190 M
-(      inode \(const inode&\) = delete;) s
-25.8 178 M (70:) s
+(      inode\(\) = delete;) s
+25.8 178 M (72:) s
 52.2 178 M
-(      inode& operator= \(const inode&\) = delete;) s
-25.8 166 M (71:) s
+(      inode \(const inode&\) = delete;) s
+25.8 166 M (73:) s
 52.2 166 M
-(      inode \(file_type\);) s
-25.8 154 M (72:) s
+(      inode& operator= \(const inode&\) = delete;) s
+25.8 154 M (74:) s
 52.2 154 M
-(      size_t get_inode_nr\(\) const;) s
-25.8 142 M (73:) s
+(      inode \(file_type\);) s
+25.8 142 M (75:) s
 52.2 142 M
+(      size_t get_inode_nr\(\) const;) s
+25.8 130 M (76:) s
+52.2 130 M
+(      directory_entries& get_dirents\(\);) s
+25.8 118 M (77:) s
+52.2 118 M
 (};) s
-25.8 130 M (74:) s
+25.8 106 M (78:) s
 _R
 S
 %%Page: (3) 10
@@ -1598,88 +1628,97 @@ _S
 /ftail (file_sys.h) def
 % User defined strings:
 /pagenumstr (3) def
-/moddatestr (01/14/22) def
-/pagecountstr (/4) def
-/modtimestr (18:51:01) def
+/moddatestr (01/26/22) def
+/pagecountstr (/5) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
 %%EndPageSetup
 column_borders
 do_header
-25.8 694 M (75:) s
-25.8 682 M (76:) s
+25.8 694 M (79:) s
+25.8 682 M (80:) s
 52.2 682 M
 (// class base_file -) s
-25.8 670 M (77:) s
+25.8 670 M (81:) s
 52.2 670 M
 (// Just a base class at which an inode can point.  No data or) s
-25.8 658 M (78:) s
+25.8 658 M (82:) s
 52.2 658 M
 (// functions.  Makes the synthesized members useable only from) s
-25.8 646 M (79:) s
+25.8 646 M (83:) s
 52.2 646 M
 (// the derived classes.) s
-25.8 634 M (80:) s
-25.8 622 M (81:) s
+25.8 634 M (84:) s
+25.8 622 M (85:) s
 52.2 622 M
 (class file_error: public runtime_error {) s
-25.8 610 M (82:) s
+25.8 610 M (86:) s
 52.2 610 M
 (   public:) s
-25.8 598 M (83:) s
+25.8 598 M (87:) s
 52.2 598 M
 (      explicit file_error \(const string& what\);) s
-25.8 586 M (84:) s
+25.8 586 M (88:) s
 52.2 586 M
 (};) s
-25.8 574 M (85:) s
-25.8 562 M (86:) s
+25.8 574 M (89:) s
+25.8 562 M (90:) s
 52.2 562 M
 (class base_file {) s
-25.8 550 M (87:) s
+25.8 550 M (91:) s
 52.2 550 M
-(   protected:) s
-25.8 538 M (88:) s
+(   friend class inode_state;) s
+25.8 538 M (92:) s
 52.2 538 M
-(      base_file\(\) = default;) s
-25.8 526 M (89:) s
+(   friend class inode;) s
+25.8 526 M (93:) s
 52.2 526 M
-(      virtual const string& error_file_type\(\) const = 0;) s
-25.8 514 M (90:) s
+(   protected:) s
+25.8 514 M (94:) s
 52.2 514 M
-(   public:) s
-25.8 502 M (91:) s
+(      base_file\(\) = default;) s
+25.8 502 M (95:) s
 52.2 502 M
-(      virtual ~base_file\(\) = default;) s
-25.8 490 M (92:) s
+(      virtual const string& file_type\(\) const = 0;) s
+25.8 490 M (96:) s
 52.2 490 M
-(      base_file \(const base_file&\) = delete;) s
-25.8 478 M (93:) s
+(   public:) s
+25.8 478 M (97:) s
 52.2 478 M
-(      base_file& operator= \(const base_file&\) = delete;) s
-25.8 466 M (94:) s
+(      virtual ~base_file\(\) = default;) s
+25.8 466 M (98:) s
 52.2 466 M
-(      virtual size_t size\(\) const = 0;) s
-25.8 454 M (95:) s
+(      base_file \(const base_file&\) = delete;) s
+25.8 454 M (99:) s
 52.2 454 M
-(      virtual const wordvec& readfile\(\) const;) s
-25.8 442 M (96:) s
+(      base_file& operator= \(const base_file&\) = delete;) s
+19.2 442 M (100:) s
 52.2 442 M
-(      virtual void writefile \(const wordvec& newdata\);) s
-25.8 430 M (97:) s
+(      virtual size_t size\(\) const = 0;) s
+19.2 430 M (101:) s
 52.2 430 M
-(      virtual void remove \(const string& filename\);) s
-25.8 418 M (98:) s
+(      virtual const wordvec& readfile\(\) const;) s
+19.2 418 M (102:) s
 52.2 418 M
-(      virtual inode_ptr mkdir \(const string& dirname\);) s
-25.8 406 M (99:) s
+(      virtual void writefile \(const wordvec& newdata\);) s
+19.2 406 M (103:) s
 52.2 406 M
-(      virtual inode_ptr mkfile \(const string& filename\);) s
-19.2 394 M (100:) s
+(      virtual void remove \(const string& filename\);) s
+19.2 394 M (104:) s
 52.2 394 M
+(      virtual inode_ptr mkdir \(const string& dirname\);) s
+19.2 382 M (105:) s
+52.2 382 M
+(      virtual inode_ptr mkfile \(const string& filename\);) s
+19.2 370 M (106:) s
+52.2 370 M
+(      virtual directory_entries& get_dirents\(\);) s
+19.2 358 M (107:) s
+52.2 358 M
 (};) s
 _R
 S
@@ -1693,182 +1732,208 @@ _S
 /ftail (file_sys.h) def
 % User defined strings:
 /pagenumstr (4) def
-/moddatestr (01/14/22) def
-/pagecountstr (/4) def
-/modtimestr (18:51:01) def
+/moddatestr (01/26/22) def
+/pagecountstr (/5) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
 %%EndPageSetup
 column_borders
 do_header
-19.2 694 M (101:) s
-19.2 682 M (102:) s
+19.2 694 M (108:) s
+19.2 682 M (109:) s
 52.2 682 M
 (// class plain_file -) s
-19.2 670 M (103:) s
+19.2 670 M (110:) s
 52.2 670 M
 (// Used to hold data.) s
-19.2 658 M (104:) s
+19.2 658 M (111:) s
 52.2 658 M
 (// synthesized default ctor -) s
-19.2 646 M (105:) s
+19.2 646 M (112:) s
 52.2 646 M
 (//    Default vector<string> is a an empty vector.) s
-19.2 634 M (106:) s
+19.2 634 M (113:) s
 52.2 634 M
 (// readfile -) s
-19.2 622 M (107:) s
+19.2 622 M (114:) s
 52.2 622 M
 (//    Returns a copy of the contents of the wordvec in the file.) s
-19.2 610 M (108:) s
+19.2 610 M (115:) s
 52.2 610 M
 (// writefile -) s
-19.2 598 M (109:) s
+19.2 598 M (116:) s
 52.2 598 M
 (//    Replaces the contents of a file with new contents.) s
-19.2 586 M (110:) s
-19.2 574 M (111:) s
+19.2 586 M (117:) s
+19.2 574 M (118:) s
 52.2 574 M
 (class plain_file: public base_file {) s
-19.2 562 M (112:) s
+19.2 562 M (119:) s
 52.2 562 M
 (   private:) s
-19.2 550 M (113:) s
+19.2 550 M (120:) s
 52.2 550 M
 (      wordvec data;) s
-19.2 538 M (114:) s
+19.2 538 M (121:) s
 52.2 538 M
-(      virtual const string& error_file_type\(\) const override {) s
-19.2 526 M (115:) s
+(      virtual const string& file_type\(\) const override {) s
+19.2 526 M (122:) s
 52.2 526 M
 (         static const string result = "plain file";) s
-19.2 514 M (116:) s
+19.2 514 M (123:) s
 52.2 514 M
 (         return result;) s
-19.2 502 M (117:) s
+19.2 502 M (124:) s
 52.2 502 M
 (      }) s
-19.2 490 M (118:) s
+19.2 490 M (125:) s
 52.2 490 M
 (   public:) s
-19.2 478 M (119:) s
+19.2 478 M (126:) s
 52.2 478 M
 (      virtual size_t size\(\) const override;) s
-19.2 466 M (120:) s
+19.2 466 M (127:) s
 52.2 466 M
 (      virtual const wordvec& readfile\(\) const override;) s
-19.2 454 M (121:) s
+19.2 454 M (128:) s
 52.2 454 M
 (      virtual void writefile \(const wordvec& newdata\) override;) s
-19.2 442 M (122:) s
+19.2 442 M (129:) s
 52.2 442 M
 (};) s
-19.2 430 M (123:) s
-19.2 418 M (124:) s
+19.2 430 M (130:) s
+19.2 418 M (131:) s
 52.2 418 M
 (// class directory -) s
-19.2 406 M (125:) s
+19.2 406 M (132:) s
 52.2 406 M
 (// Used to map filenames onto inode pointers.) s
-19.2 394 M (126:) s
+19.2 394 M (133:) s
 52.2 394 M
 (// default ctor -) s
-19.2 382 M (127:) s
+19.2 382 M (134:) s
 52.2 382 M
 (//    Creates a new map with keys "." and "..".) s
-19.2 370 M (128:) s
+19.2 370 M (135:) s
 52.2 370 M
 (// remove -) s
-19.2 358 M (129:) s
+19.2 358 M (136:) s
 52.2 358 M
 (//    Removes the file or subdirectory from the current inode.) s
-19.2 346 M (130:) s
+19.2 346 M (137:) s
 52.2 346 M
 (//    Throws an file_error if this is not a directory, the file) s
-19.2 334 M (131:) s
+19.2 334 M (138:) s
 52.2 334 M
 (//    does not exist, or the subdirectory is not empty.) s
-19.2 322 M (132:) s
+19.2 322 M (139:) s
 52.2 322 M
 (//    Here empty means the only entries are dot \(.\) and dotdot \(..\).) s
-19.2 310 M (133:) s
+19.2 310 M (140:) s
 52.2 310 M
 (// mkdir -) s
-19.2 298 M (134:) s
+19.2 298 M (141:) s
 52.2 298 M
 (//    Creates a new directory under the current directory and ) s
-19.2 286 M (135:) s
+19.2 286 M (142:) s
 52.2 286 M
 (//    immediately adds the directories dot \(.\) and dotdot \(..\) to it.) s
-19.2 274 M (136:) s
+19.2 274 M (143:) s
 52.2 274 M
 (//    Note that the parent \(..\) of / is / itself.  It is an error) s
-19.2 262 M (137:) s
+19.2 262 M (144:) s
 52.2 262 M
 (//    if the entry already exists.) s
-19.2 250 M (138:) s
+19.2 250 M (145:) s
 52.2 250 M
 (// mkfile -) s
-19.2 238 M (139:) s
+19.2 238 M (146:) s
 52.2 238 M
 (//    Create a new empty text file with the given name.  Error if) s
-19.2 226 M (140:) s
+19.2 226 M (147:) s
 52.2 226 M
 (//    a dirent with that name exists.) s
-19.2 214 M (141:) s
-19.2 202 M (142:) s
+19.2 214 M (148:) s
+19.2 202 M (149:) s
 52.2 202 M
 (class directory: public base_file {) s
-19.2 190 M (143:) s
+19.2 190 M (150:) s
 52.2 190 M
 (   private:) s
-19.2 178 M (144:) s
+19.2 178 M (151:) s
 52.2 178 M
 (      // Must be a map, not unordered_map, so printing is lexicographic) s
-19.2 166 M (145:) s
+19.2 166 M (152:) s
 52.2 166 M
-(      map<string,inode_ptr> dirents;) s
-19.2 154 M (146:) s
+(      directory_entries dirents;) s
+19.2 154 M (153:) s
 52.2 154 M
-(      virtual const string& error_file_type\(\) const override {) s
-19.2 142 M (147:) s
+(      virtual const string& file_type\(\) const override {) s
+19.2 142 M (154:) s
 52.2 142 M
 (         static const string result = "directory";) s
-19.2 130 M (148:) s
+19.2 130 M (155:) s
 52.2 130 M
 (         return result;) s
-19.2 118 M (149:) s
+19.2 118 M (156:) s
 52.2 118 M
 (      }) s
-19.2 106 M (150:) s
+19.2 106 M (157:) s
 52.2 106 M
 (   public:) s
-19.2 94 M (151:) s
+19.2 94 M (158:) s
 52.2 94 M
 (      virtual size_t size\(\) const override;) s
-19.2 82 M (152:) s
+19.2 82 M (159:) s
 52.2 82 M
 (      virtual void remove \(const string& filename\) override;) s
-19.2 70 M (153:) s
+19.2 70 M (160:) s
 52.2 70 M
 (      virtual inode_ptr mkdir \(const string& dirname\) override;) s
-19.2 58 M (154:) s
+19.2 58 M (161:) s
 52.2 58 M
 (      virtual inode_ptr mkfile \(const string& filename\) override;) s
-19.2 46 M (155:) s
+19.2 46 M (162:) s
 52.2 46 M
+(      virtual directory_entries& get_dirents\(\) override;) s
+19.2 34 M (163:) s
+52.2 34 M
 (};) s
-19.2 34 M (156:) s
-19.2 22 M (157:) s
-52.2 22 M
+19.2 22 M (164:) s
+19.2 10 M (165:) s
+52.2 10 M
 (#endif) s
-19.2 10 M (158:) s
 _R
 S
-%%Page: (1) 12
+%%Page: (5) 12
+%%BeginPageSetup
+_S
+38 24 translate
+/pagenum 5 def
+/fname (file_sys.h) def
+/fdir (.) def
+/ftail (file_sys.h) def
+% User defined strings:
+/pagenumstr (5) def
+/moddatestr (01/26/22) def
+/pagecountstr (/5) def
+/modtimestr (16:49:36) def
+/user_header_p true def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
+/user_header_center_str () def
+/user_header_right_str () def
+/user_footer_p false def
+%%EndPageSetup
+column_borders
+do_header
+19.2 694 M (166:) s
+_R
+S
+%%Page: (1) 13
 %%BeginPageSetup
 _S
 38 24 translate
@@ -1878,11 +1943,11 @@ _S
 /ftail (file_sys.cpp) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
-/pagecountstr (/3) def
-/modtimestr (18:51:01) def
+/moddatestr (01/26/22) def
+/pagecountstr (/4) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -1891,7 +1956,7 @@ column_borders
 do_header
 32.4 694 M (1:) s
 52.2 694 M
-(// $Id: file_sys.cpp,v 1.11 2022-01-14 18:48:50-08 - - $) s
+(// $Id: file_sys.cpp,v 1.13 2022-01-26 16:10:48-08 - - $) s
 32.4 682 M (2:) s
 32.4 670 M (3:) s
 52.2 670 M
@@ -1948,97 +2013,102 @@ do_header
 (inode_state::inode_state\(\) {) s
 25.8 418 M (24:) s
 52.2 418 M
-(   DEBUGF \('i', "root = " << root << ", cwd = " << cwd) s
+(   root = cwd = make_shared<inode> \(file_type::DIRECTORY_TYPE\);) s
 25.8 406 M (25:) s
 52.2 406 M
-(          << ", prompt = \\"" << prompt\(\) << "\\""\);) s
+(   directory_entries& dirents = root->get_dirents\(\);) s
 25.8 394 M (26:) s
 52.2 394 M
-(}) s
+(   dirents.insert \(dirent_type \(".", root\)\);) s
 25.8 382 M (27:) s
+52.2 382 M
+(   dirents.insert \(dirent_type \("..", root\)\);) s
 25.8 370 M (28:) s
 52.2 370 M
-(const string& inode_state::prompt\(\) const { return prompt_; }) s
+(   DEBUGF \('i', "root = " << root << ", cwd = " << cwd) s
 25.8 358 M (29:) s
+52.2 358 M
+(           << ", prompt = \\"" << prompt\(\) << "\\"") s
 25.8 346 M (30:) s
 52.2 346 M
-(void inode_state::prompt \(const string& new_prompt\) {) s
+(           << ", file_type = " << root->contents->file_type\(\)\);) s
 25.8 334 M (31:) s
 52.2 334 M
-(   prompt_ = new_prompt;) s
-25.8 322 M (32:) s
-52.2 322 M
 (}) s
+25.8 322 M (32:) s
 25.8 310 M (33:) s
+52.2 310 M
+(const string& inode_state::prompt\(\) const { return prompt_; }) s
 25.8 298 M (34:) s
-52.2 298 M
-(ostream& operator<< \(ostream& out, const inode_state& state\) {) s
 25.8 286 M (35:) s
 52.2 286 M
-(   out << "inode_state: root = " << state.root) s
+(void inode_state::prompt \(const string& new_prompt\) {) s
 25.8 274 M (36:) s
 52.2 274 M
-(       << ", cwd = " << state.cwd;) s
+(   prompt_ = new_prompt;) s
 25.8 262 M (37:) s
 52.2 262 M
-(   return out;) s
-25.8 250 M (38:) s
-52.2 250 M
 (}) s
+25.8 250 M (38:) s
 25.8 238 M (39:) s
+52.2 238 M
+(ostream& operator<< \(ostream& out, const inode_state& state\) {) s
 25.8 226 M (40:) s
 52.2 226 M
-(inode::inode\(file_type type\): inode_nr \(next_inode_nr++\) {) s
+(   out << "inode_state: root = " << state.root) s
 25.8 214 M (41:) s
 52.2 214 M
-(   switch \(type\) {) s
+(       << ", cwd = " << state.cwd;) s
 25.8 202 M (42:) s
 52.2 202 M
-(      case file_type::PLAIN_TYPE:) s
+(   return out;) s
 25.8 190 M (43:) s
 52.2 190 M
-(           contents = make_shared<plain_file>\(\);) s
+(}) s
 25.8 178 M (44:) s
-52.2 178 M
-(           break;) s
 25.8 166 M (45:) s
 52.2 166 M
-(      case file_type::DIRECTORY_TYPE:) s
+(inode::inode\(file_type type\): inode_nr \(next_inode_nr++\) {) s
 25.8 154 M (46:) s
 52.2 154 M
-(           contents = make_shared<directory>\(\);) s
+(   switch \(type\) {) s
 25.8 142 M (47:) s
 52.2 142 M
-(           break;) s
+(      case file_type::PLAIN_TYPE:) s
 25.8 130 M (48:) s
 52.2 130 M
-(      default: assert \(false\);) s
+(           contents = make_shared<plain_file>\(\);) s
 25.8 118 M (49:) s
 52.2 118 M
-(   }) s
+(           break;) s
 25.8 106 M (50:) s
 52.2 106 M
-(   DEBUGF \('i', "inode " << inode_nr << ", type = " << type\);) s
+(      case file_type::DIRECTORY_TYPE:) s
 25.8 94 M (51:) s
 52.2 94 M
-(}) s
+(           contents = make_shared<directory>\(\);) s
 25.8 82 M (52:) s
+52.2 82 M
+(           break;) s
 25.8 70 M (53:) s
 52.2 70 M
-(size_t inode::get_inode_nr\(\) const {) s
+(      default: assert \(false\);) s
 25.8 58 M (54:) s
 52.2 58 M
-(   DEBUGF \('i', "inode = " << inode_nr\);) s
+(   }) s
 25.8 46 M (55:) s
 52.2 46 M
-(   return inode_nr;) s
+(   DEBUGF \('i', "inode " << inode_nr << ", type = " << type\);) s
 25.8 34 M (56:) s
 52.2 34 M
 (}) s
 25.8 22 M (57:) s
+25.8 10 M (58:) s
+52.2 10 M
+(size_t inode::get_inode_nr\(\) const {) s
 _R
 S
-%%Page: (2) 13
+%%Page: (2) 14
 %%BeginPageSetup
 _S
 38 24 translate
@@ -2048,81 +2118,41 @@ _S
 /ftail (file_sys.cpp) def
 % User defined strings:
 /pagenumstr (2) def
-/moddatestr (01/14/22) def
-/pagecountstr (/3) def
-/modtimestr (18:51:01) def
+/moddatestr (01/26/22) def
+/pagecountstr (/4) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
 %%EndPageSetup
 column_borders
 do_header
-25.8 694 M (58:) s
-25.8 682 M (59:) s
+25.8 694 M (59:) s
+52.2 694 M
+(   DEBUGF \('i', "inode = " << inode_nr\);) s
+25.8 682 M (60:) s
 52.2 682 M
-(file_error::file_error \(const string& what\):) s
-25.8 670 M (60:) s
+(   return inode_nr;) s
+25.8 670 M (61:) s
 52.2 670 M
-(            runtime_error \(what\) {) s
-25.8 658 M (61:) s
-52.2 658 M
 (}) s
-25.8 646 M (62:) s
-25.8 634 M (63:) s
+25.8 658 M (62:) s
+25.8 646 M (63:) s
+52.2 646 M
+(directory_entries& inode::get_dirents\(\) {) s
+25.8 634 M (64:) s
 52.2 634 M
-(const wordvec& base_file::readfile\(\) const {) s
-25.8 622 M (64:) s
+(   return contents->get_dirents\(\);) s
+25.8 622 M (65:) s
 52.2 622 M
-(   throw file_error \("is a " + error_file_type\(\)\);) s
-25.8 610 M (65:) s
-52.2 610 M
 (}) s
-25.8 598 M (66:) s
-25.8 586 M (67:) s
-52.2 586 M
-(void base_file::writefile \(const wordvec&\) {) s
-25.8 574 M (68:) s
-52.2 574 M
-(   throw file_error \("is a " + error_file_type\(\)\);) s
-25.8 562 M (69:) s
-52.2 562 M
-(}) s
-25.8 550 M (70:) s
-25.8 538 M (71:) s
-52.2 538 M
-(void base_file::remove \(const string&\) {) s
-25.8 526 M (72:) s
-52.2 526 M
-(   throw file_error \("is a " + error_file_type\(\)\);) s
-25.8 514 M (73:) s
-52.2 514 M
-(}) s
-25.8 502 M (74:) s
-25.8 490 M (75:) s
-52.2 490 M
-(inode_ptr base_file::mkdir \(const string&\) {) s
-25.8 478 M (76:) s
-52.2 478 M
-(   throw file_error \("is a " + error_file_type\(\)\);) s
-25.8 466 M (77:) s
-52.2 466 M
-(}) s
-25.8 454 M (78:) s
-25.8 442 M (79:) s
-52.2 442 M
-(inode_ptr base_file::mkfile \(const string&\) {) s
-25.8 430 M (80:) s
-52.2 430 M
-(   throw file_error \("is a " + error_file_type\(\)\);) s
-25.8 418 M (81:) s
-52.2 418 M
-(}) s
-25.8 406 M (82:) s
+25.8 610 M (66:) s
+25.8 598 M (67:) s
 _R
 S
-%%Page: (3) 14
+%%Page: (3) 15
 %%BeginPageSetup
 _S
 38 24 translate
@@ -2132,112 +2162,217 @@ _S
 /ftail (file_sys.cpp) def
 % User defined strings:
 /pagenumstr (3) def
-/moddatestr (01/14/22) def
-/pagecountstr (/3) def
-/modtimestr (18:51:01) def
+/moddatestr (01/26/22) def
+/pagecountstr (/4) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
 %%EndPageSetup
 column_borders
 do_header
-25.8 694 M (83:) s
-25.8 682 M (84:) s
+25.8 694 M (68:) s
+25.8 682 M (69:) s
 52.2 682 M
-(size_t plain_file::size\(\) const {) s
-25.8 670 M (85:) s
+(file_error::file_error \(const string& what\):) s
+25.8 670 M (70:) s
 52.2 670 M
-(   size_t size {0};) s
-25.8 658 M (86:) s
+(            runtime_error \(what\) {) s
+25.8 658 M (71:) s
 52.2 658 M
-(   DEBUGF \('i', "size = " << size\);) s
-25.8 646 M (87:) s
-52.2 646 M
-(   return size;) s
-25.8 634 M (88:) s
+(}) s
+25.8 646 M (72:) s
+25.8 634 M (73:) s
 52.2 634 M
-(}) s
-25.8 622 M (89:) s
-25.8 610 M (90:) s
+(const wordvec& base_file::readfile\(\) const {) s
+25.8 622 M (74:) s
+52.2 622 M
+(   throw file_error \("is a " + file_type\(\)\);) s
+25.8 610 M (75:) s
 52.2 610 M
-(const wordvec& plain_file::readfile\(\) const {) s
-25.8 598 M (91:) s
-52.2 598 M
-(   DEBUGF \('i', data\);) s
-25.8 586 M (92:) s
+(}) s
+25.8 598 M (76:) s
+25.8 586 M (77:) s
 52.2 586 M
-(   return data;) s
-25.8 574 M (93:) s
+(void base_file::writefile \(const wordvec&\) {) s
+25.8 574 M (78:) s
 52.2 574 M
+(   throw file_error \("is a " + file_type\(\)\);) s
+25.8 562 M (79:) s
+52.2 562 M
 (}) s
-25.8 562 M (94:) s
-25.8 550 M (95:) s
-52.2 550 M
-(void plain_file::writefile \(const wordvec& words\) {) s
-25.8 538 M (96:) s
+25.8 550 M (80:) s
+25.8 538 M (81:) s
 52.2 538 M
-(   DEBUGF \('i', words\);) s
-25.8 526 M (97:) s
+(void base_file::remove \(const string&\) {) s
+25.8 526 M (82:) s
 52.2 526 M
+(   throw file_error \("is a " + file_type\(\)\);) s
+25.8 514 M (83:) s
+52.2 514 M
 (}) s
-25.8 514 M (98:) s
-25.8 502 M (99:) s
-52.2 502 M
-(size_t directory::size\(\) const {) s
-19.2 490 M (100:) s
+25.8 502 M (84:) s
+25.8 490 M (85:) s
 52.2 490 M
-(   size_t size {0};) s
-19.2 478 M (101:) s
+(inode_ptr base_file::mkdir \(const string&\) {) s
+25.8 478 M (86:) s
 52.2 478 M
-(   DEBUGF \('i', "size = " << size\);) s
-19.2 466 M (102:) s
+(   throw file_error \("is a " + file_type\(\)\);) s
+25.8 466 M (87:) s
 52.2 466 M
-(   return size;) s
-19.2 454 M (103:) s
-52.2 454 M
 (}) s
-19.2 442 M (104:) s
-19.2 430 M (105:) s
+25.8 454 M (88:) s
+25.8 442 M (89:) s
+52.2 442 M
+(inode_ptr base_file::mkfile \(const string&\) {) s
+25.8 430 M (90:) s
 52.2 430 M
-(void directory::remove \(const string& filename\) {) s
-19.2 418 M (106:) s
+(   throw file_error \("is a " + file_type\(\)\);) s
+25.8 418 M (91:) s
 52.2 418 M
-(   DEBUGF \('i', filename\);) s
-19.2 406 M (107:) s
-52.2 406 M
 (}) s
-19.2 394 M (108:) s
-19.2 382 M (109:) s
+25.8 406 M (92:) s
+25.8 394 M (93:) s
+52.2 394 M
+(directory_entries& base_file::get_dirents\(\) {) s
+25.8 382 M (94:) s
 52.2 382 M
-(inode_ptr directory::mkdir \(const string& dirname\) {) s
-19.2 370 M (110:) s
+(   throw file_error \("is a " + file_type\(\)\);) s
+25.8 370 M (95:) s
 52.2 370 M
-(   DEBUGF \('i', dirname\);) s
-19.2 358 M (111:) s
-52.2 358 M
-(   return nullptr;) s
-19.2 346 M (112:) s
-52.2 346 M
 (}) s
-19.2 334 M (113:) s
-19.2 322 M (114:) s
-52.2 322 M
-(inode_ptr directory::mkfile \(const string& filename\) {) s
-19.2 310 M (115:) s
-52.2 310 M
-(   DEBUGF \('i', filename\);) s
-19.2 298 M (116:) s
-52.2 298 M
-(   return nullptr;) s
-19.2 286 M (117:) s
-52.2 286 M
-(}) s
-19.2 274 M (118:) s
+25.8 358 M (96:) s
+25.8 346 M (97:) s
 _R
 S
-%%Page: (1) 15
+%%Page: (4) 16
+%%BeginPageSetup
+_S
+38 24 translate
+/pagenum 4 def
+/fname (file_sys.cpp) def
+/fdir (.) def
+/ftail (file_sys.cpp) def
+% User defined strings:
+/pagenumstr (4) def
+/moddatestr (01/26/22) def
+/pagecountstr (/4) def
+/modtimestr (16:49:36) def
+/user_header_p true def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
+/user_header_center_str () def
+/user_header_right_str () def
+/user_footer_p false def
+%%EndPageSetup
+column_borders
+do_header
+25.8 694 M (98:) s
+25.8 682 M (99:) s
+52.2 682 M
+(size_t plain_file::size\(\) const {) s
+19.2 670 M (100:) s
+52.2 670 M
+(   size_t size {0};) s
+19.2 658 M (101:) s
+52.2 658 M
+(   DEBUGF \('i', "size = " << size\);) s
+19.2 646 M (102:) s
+52.2 646 M
+(   return size;) s
+19.2 634 M (103:) s
+52.2 634 M
+(}) s
+19.2 622 M (104:) s
+19.2 610 M (105:) s
+52.2 610 M
+(const wordvec& plain_file::readfile\(\) const {) s
+19.2 598 M (106:) s
+52.2 598 M
+(   DEBUGF \('i', data\);) s
+19.2 586 M (107:) s
+52.2 586 M
+(   return data;) s
+19.2 574 M (108:) s
+52.2 574 M
+(}) s
+19.2 562 M (109:) s
+19.2 550 M (110:) s
+52.2 550 M
+(void plain_file::writefile \(const wordvec& words\) {) s
+19.2 538 M (111:) s
+52.2 538 M
+(   DEBUGF \('i', words\);) s
+19.2 526 M (112:) s
+52.2 526 M
+(}) s
+19.2 514 M (113:) s
+19.2 502 M (114:) s
+52.2 502 M
+(size_t directory::size\(\) const {) s
+19.2 490 M (115:) s
+52.2 490 M
+(   size_t size {0};) s
+19.2 478 M (116:) s
+52.2 478 M
+(   DEBUGF \('i', "size = " << size\);) s
+19.2 466 M (117:) s
+52.2 466 M
+(   return size;) s
+19.2 454 M (118:) s
+52.2 454 M
+(}) s
+19.2 442 M (119:) s
+19.2 430 M (120:) s
+52.2 430 M
+(void directory::remove \(const string& filename\) {) s
+19.2 418 M (121:) s
+52.2 418 M
+(   DEBUGF \('i', filename\);) s
+19.2 406 M (122:) s
+52.2 406 M
+(}) s
+19.2 394 M (123:) s
+19.2 382 M (124:) s
+52.2 382 M
+(inode_ptr directory::mkdir \(const string& dirname\) {) s
+19.2 370 M (125:) s
+52.2 370 M
+(   DEBUGF \('i', dirname\);) s
+19.2 358 M (126:) s
+52.2 358 M
+(   return nullptr;) s
+19.2 346 M (127:) s
+52.2 346 M
+(}) s
+19.2 334 M (128:) s
+19.2 322 M (129:) s
+52.2 322 M
+(inode_ptr directory::mkfile \(const string& filename\) {) s
+19.2 310 M (130:) s
+52.2 310 M
+(   DEBUGF \('i', filename\);) s
+19.2 298 M (131:) s
+52.2 298 M
+(   return nullptr;) s
+19.2 286 M (132:) s
+52.2 286 M
+(}) s
+19.2 274 M (133:) s
+19.2 262 M (134:) s
+52.2 262 M
+(directory_entries& directory::get_dirents\(\) {) s
+19.2 250 M (135:) s
+52.2 250 M
+(   return dirents;) s
+19.2 238 M (136:) s
+52.2 238 M
+(}) s
+19.2 226 M (137:) s
+_R
+S
+%%Page: (1) 17
 %%BeginPageSetup
 _S
 38 24 translate
@@ -2247,11 +2382,11 @@ _S
 /ftail (util.h) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/2) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -2388,7 +2523,7 @@ do_header
 25.8 106 M (50:) s
 _R
 S
-%%Page: (2) 16
+%%Page: (2) 18
 %%BeginPageSetup
 _S
 38 24 translate
@@ -2398,11 +2533,11 @@ _S
 /ftail (util.h) def
 % User defined strings:
 /pagenumstr (2) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/2) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -2522,7 +2657,7 @@ do_header
 25.8 190 M (93:) s
 _R
 S
-%%Page: (1) 17
+%%Page: (1) 19
 %%BeginPageSetup
 _S
 38 24 translate
@@ -2532,11 +2667,11 @@ _S
 /ftail (util.cpp) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/2) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -2641,7 +2776,7 @@ do_header
 25.8 250 M (38:) s
 _R
 S
-%%Page: (2) 18
+%%Page: (2) 20
 %%BeginPageSetup
 _S
 38 24 translate
@@ -2651,11 +2786,11 @@ _S
 /ftail (util.cpp) def
 % User defined strings:
 /pagenumstr (2) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/2) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -2725,7 +2860,7 @@ do_header
 25.8 430 M (61:) s
 _R
 S
-%%Page: (1) 19
+%%Page: (1) 21
 %%BeginPageSetup
 _S
 38 24 translate
@@ -2735,11 +2870,11 @@ _S
 /ftail (main.cpp) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/2) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -2748,7 +2883,7 @@ column_borders
 do_header
 32.4 694 M (1:) s
 52.2 694 M
-(// $Id: main.cpp,v 1.12 2021-09-26 12:41:17-07 - - $) s
+(// $Id: main.cpp,v 1.13 2022-01-26 13:23:48-08 - - $) s
 32.4 682 M (2:) s
 32.4 670 M (3:) s
 52.2 670 M
@@ -2766,91 +2901,90 @@ do_header
 52.2 622 M
 (#include <unistd.h>) s
 32.4 610 M (8:) s
-32.4 598 M (9:) s
-52.2 598 M
+52.2 610 M
 (using namespace std;) s
+32.4 598 M (9:) s
 25.8 586 M (10:) s
+52.2 586 M
+(#include "commands.h") s
 25.8 574 M (11:) s
 52.2 574 M
-(#include "commands.h") s
+(#include "debug.h") s
 25.8 562 M (12:) s
 52.2 562 M
-(#include "debug.h") s
+(#include "file_sys.h") s
 25.8 550 M (13:) s
 52.2 550 M
-(#include "file_sys.h") s
-25.8 538 M (14:) s
-52.2 538 M
 (#include "util.h") s
+25.8 538 M (14:) s
 25.8 526 M (15:) s
+52.2 526 M
+(// scan_options) s
 25.8 514 M (16:) s
 52.2 514 M
-(// scan_options) s
-25.8 502 M (17:) s
-52.2 502 M
 (//    Options analysis:  The only option is -Dflags. ) s
+25.8 502 M (17:) s
 25.8 490 M (18:) s
+52.2 490 M
+(void scan_options \(int argc, char** argv\) {) s
 25.8 478 M (19:) s
 52.2 478 M
-(void scan_options \(int argc, char** argv\) {) s
+(   opterr = 0;) s
 25.8 466 M (20:) s
 52.2 466 M
-(   opterr = 0;) s
+(   for \(;;\) {) s
 25.8 454 M (21:) s
 52.2 454 M
-(   for \(;;\) {) s
+(      int option {getopt \(argc, argv, "@:"\)};) s
 25.8 442 M (22:) s
 52.2 442 M
-(      int option {getopt \(argc, argv, "@:"\)};) s
+(      if \(option == EOF\) break;) s
 25.8 430 M (23:) s
 52.2 430 M
-(      if \(option == EOF\) break;) s
+(      switch \(option\) {) s
 25.8 418 M (24:) s
 52.2 418 M
-(      switch \(option\) {) s
+(         case '@':) s
 25.8 406 M (25:) s
 52.2 406 M
-(         case '@':) s
+(            debugflags::setflags \(optarg\);) s
 25.8 394 M (26:) s
 52.2 394 M
-(            debugflags::setflags \(optarg\);) s
+(            break;) s
 25.8 382 M (27:) s
 52.2 382 M
-(            break;) s
+(         default:) s
 25.8 370 M (28:) s
 52.2 370 M
-(         default:) s
+(            complain\(\) << "-" << static_cast<char> \(option\)) s
 25.8 358 M (29:) s
 52.2 358 M
-(            complain\(\) << "-" << static_cast<char> \(option\)) s
+(                       << ": invalid option" << endl;) s
 25.8 346 M (30:) s
 52.2 346 M
-(                       << ": invalid option" << endl;) s
+(            break;) s
 25.8 334 M (31:) s
 52.2 334 M
-(            break;) s
+(      }) s
 25.8 322 M (32:) s
 52.2 322 M
-(      }) s
+(   }) s
 25.8 310 M (33:) s
 52.2 310 M
-(   }) s
+(   if \(optind < argc\) {) s
 25.8 298 M (34:) s
 52.2 298 M
-(   if \(optind < argc\) {) s
+(      complain\(\) << "operands not permitted" << endl;) s
 25.8 286 M (35:) s
 52.2 286 M
-(      complain\(\) << "operands not permitted" << endl;) s
+(   }) s
 25.8 274 M (36:) s
 52.2 274 M
-(   }) s
-25.8 262 M (37:) s
-52.2 262 M
 (}) s
-25.8 250 M (38:) s
+25.8 262 M (37:) s
 _R
 S
-%%Page: (2) 20
+%%Page: (2) 22
 %%BeginPageSetup
 _S
 38 24 translate
@@ -2860,153 +2994,153 @@ _S
 /ftail (main.cpp) def
 % User defined strings:
 /pagenumstr (2) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/2) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
 %%EndPageSetup
 column_borders
 do_header
-25.8 694 M (39:) s
-25.8 682 M (40:) s
+25.8 694 M (38:) s
+25.8 682 M (39:) s
 52.2 682 M
 (// main -) s
-25.8 670 M (41:) s
+25.8 670 M (40:) s
 52.2 670 M
 (//    Main program which loops reading commands until end of file.) s
-25.8 658 M (42:) s
-25.8 646 M (43:) s
+25.8 658 M (41:) s
+25.8 646 M (42:) s
 52.2 646 M
 (int main \(int argc, char** argv\) {) s
-25.8 634 M (44:) s
+25.8 634 M (43:) s
 52.2 634 M
 (   exec::execname \(argv[0]\);) s
-25.8 622 M (45:) s
+25.8 622 M (44:) s
 52.2 622 M
 (   cout << boolalpha;  // Print false or true instead of 0 or 1.) s
-25.8 610 M (46:) s
+25.8 610 M (45:) s
 52.2 610 M
 (   cerr << boolalpha;) s
-25.8 598 M (47:) s
+25.8 598 M (46:) s
 52.2 598 M
 (   cout << argv[0] << " build " << __DATE__ << " " << __TIME__ << endl;) s
-25.8 586 M (48:) s
+25.8 586 M (47:) s
 52.2 586 M
 (   scan_options \(argc, argv\);) s
-25.8 574 M (49:) s
+25.8 574 M (48:) s
 52.2 574 M
 (   bool need_echo {want_echo\(\)};) s
-25.8 562 M (50:) s
+25.8 562 M (49:) s
 52.2 562 M
 (   inode_state state;) s
-25.8 550 M (51:) s
+25.8 550 M (50:) s
 52.2 550 M
 (   try {) s
-25.8 538 M (52:) s
+25.8 538 M (51:) s
 52.2 538 M
 (      for \(;;\) {) s
-25.8 526 M (53:) s
+25.8 526 M (52:) s
 52.2 526 M
 (         try {) s
-25.8 514 M (54:) s
+25.8 514 M (53:) s
 52.2 514 M
 (            // Read a line, break at EOF, and echo print the prompt) s
-25.8 502 M (55:) s
+25.8 502 M (54:) s
 52.2 502 M
 (            // if one is needed.) s
-25.8 490 M (56:) s
+25.8 490 M (55:) s
 52.2 490 M
 (            cout << state.prompt\(\);) s
-25.8 478 M (57:) s
+25.8 478 M (56:) s
 52.2 478 M
 (            string line;) s
-25.8 466 M (58:) s
+25.8 466 M (57:) s
 52.2 466 M
 (            getline \(cin, line\);) s
-25.8 454 M (59:) s
+25.8 454 M (58:) s
 52.2 454 M
 (            if \(cin.eof\(\)\) {) s
-25.8 442 M (60:) s
+25.8 442 M (59:) s
 52.2 442 M
 (               if \(need_echo\) cout << "^D";) s
-25.8 430 M (61:) s
+25.8 430 M (60:) s
 52.2 430 M
 (               cout << endl;) s
-25.8 418 M (62:) s
+25.8 418 M (61:) s
 52.2 418 M
 (               DEBUGF \('y', "EOF"\);) s
-25.8 406 M (63:) s
+25.8 406 M (62:) s
 52.2 406 M
 (               break;) s
-25.8 394 M (64:) s
+25.8 394 M (63:) s
 52.2 394 M
 (            }) s
-25.8 382 M (65:) s
+25.8 382 M (64:) s
 52.2 382 M
 (            if \(need_echo\) cout << line << endl;) s
-25.8 370 M (66:) s
+25.8 370 M (65:) s
 52.2 370 M
 (   ) s
-25.8 358 M (67:) s
+25.8 358 M (66:) s
 52.2 358 M
 (            // Split the line into words and lookup the appropriate) s
-25.8 346 M (68:) s
+25.8 346 M (67:) s
 52.2 346 M
 (            // function.  Complain or call it.) s
-25.8 334 M (69:) s
+25.8 334 M (68:) s
 52.2 334 M
 (            wordvec words = split \(line, " \\t"\);) s
-25.8 322 M (70:) s
+25.8 322 M (69:) s
 52.2 322 M
 (            DEBUGF \('y', "words = " << words\);) s
-25.8 310 M (71:) s
+25.8 310 M (70:) s
 52.2 310 M
 (            command_fn fn = find_command_fn \(words.at\(0\)\);) s
-25.8 298 M (72:) s
+25.8 298 M (71:) s
 52.2 298 M
 (            fn \(state, words\);) s
-25.8 286 M (73:) s
+25.8 286 M (72:) s
 52.2 286 M
 (         }catch \(file_error& error\) {) s
-25.8 274 M (74:) s
+25.8 274 M (73:) s
 52.2 274 M
 (            complain\(\) << error.what\(\) << endl;) s
-25.8 262 M (75:) s
+25.8 262 M (74:) s
 52.2 262 M
 (         }catch \(command_error& error\) {) s
-25.8 250 M (76:) s
+25.8 250 M (75:) s
 52.2 250 M
 (            complain\(\) << error.what\(\) << endl;) s
-25.8 238 M (77:) s
+25.8 238 M (76:) s
 52.2 238 M
 (         }) s
-25.8 226 M (78:) s
+25.8 226 M (77:) s
 52.2 226 M
 (      }) s
-25.8 214 M (79:) s
+25.8 214 M (78:) s
 52.2 214 M
 (   } catch \(ysh_exit&\) {) s
-25.8 202 M (80:) s
+25.8 202 M (79:) s
 52.2 202 M
 (      // This catch intentionally left blank.) s
-25.8 190 M (81:) s
+25.8 190 M (80:) s
 52.2 190 M
 (   }) s
-25.8 178 M (82:) s
-25.8 166 M (83:) s
+25.8 178 M (81:) s
+25.8 166 M (82:) s
 52.2 166 M
 (   return exit_status_message\(\);) s
-25.8 154 M (84:) s
+25.8 154 M (83:) s
 52.2 154 M
 (}) s
-25.8 142 M (85:) s
+25.8 142 M (84:) s
 _R
 S
-%%Page: (1) 21
+%%Page: (1) 23
 %%BeginPageSetup
 _S
 38 24 translate
@@ -3016,11 +3150,11 @@ _S
 /ftail (Makefile) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/2) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -3155,7 +3289,7 @@ do_header
 25.8 106 M (50:) s
 _R
 S
-%%Page: (2) 22
+%%Page: (2) 24
 %%BeginPageSetup
 _S
 38 24 translate
@@ -3165,11 +3299,11 @@ _S
 /ftail (Makefile) def
 % User defined strings:
 /pagenumstr (2) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/2) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:36) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -3216,7 +3350,7 @@ do_header
 25.8 514 M (66:) s
 _R
 S
-%%Page: (1) 23
+%%Page: (1) 25
 %%BeginPageSetup
 _S
 38 24 translate
@@ -3226,11 +3360,11 @@ _S
 /ftail (Makefile.dep) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/26/22) def
 /pagecountstr (/1) def
-/modtimestr (18:51:01) def
+/modtimestr (16:49:35) def
 /user_header_p true def
-/user_header_left_str ($cse111-wm/Assignments/Previous/asg2-shell-fnptrs-oop/code) def
+/user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/code) def
 /user_header_center_str () def
 /user_header_right_str () def
 /user_footer_p false def
@@ -3239,7 +3373,7 @@ column_borders
 do_header
 32.4 694 M (1:) s
 52.2 694 M
-(# Makefile.dep created Fri Jan 14 18:51:00 PST 2022) s
+(# Makefile.dep created Wed Jan 26 16:49:35 PST 2022) s
 32.4 682 M (2:) s
 52.2 682 M
 (commands.o: commands.cpp commands.h file_sys.h util.h debug.h) s
@@ -3258,6 +3392,6 @@ do_header
 _R
 S
 %%Trailer
-%%Pages: 23
+%%Pages: 25
 %%DocumentNeededResources: font Times-Roman Courier-Bold Times-Bold 
 %%EOF

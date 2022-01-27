@@ -1,4 +1,4 @@
-// $Id: file_sys.cpp,v 1.11 2022-01-14 18:48:50-08 - - $
+// $Id: file_sys.cpp,v 1.13 2022-01-26 16:10:48-08 - - $
 
 #include <cassert>
 #include <iostream>
@@ -21,8 +21,13 @@ ostream& operator<< (ostream& out, file_type type) {
 }
 
 inode_state::inode_state() {
+   root = cwd = make_shared<inode> (file_type::DIRECTORY_TYPE);
+   directory_entries& dirents = root->get_dirents();
+   dirents.insert (dirent_type (".", root));
+   dirents.insert (dirent_type ("..", root));
    DEBUGF ('i', "root = " << root << ", cwd = " << cwd
-          << ", prompt = \"" << prompt() << "\"");
+           << ", prompt = \"" << prompt() << "\""
+           << ", file_type = " << root->contents->file_type());
 }
 
 const string& inode_state::prompt() const { return prompt_; }
@@ -55,30 +60,40 @@ size_t inode::get_inode_nr() const {
    return inode_nr;
 }
 
+directory_entries& inode::get_dirents() {
+   return contents->get_dirents();
+}
+
+
 
 file_error::file_error (const string& what):
             runtime_error (what) {
 }
 
 const wordvec& base_file::readfile() const {
-   throw file_error ("is a " + error_file_type());
+   throw file_error ("is a " + file_type());
 }
 
 void base_file::writefile (const wordvec&) {
-   throw file_error ("is a " + error_file_type());
+   throw file_error ("is a " + file_type());
 }
 
 void base_file::remove (const string&) {
-   throw file_error ("is a " + error_file_type());
+   throw file_error ("is a " + file_type());
 }
 
 inode_ptr base_file::mkdir (const string&) {
-   throw file_error ("is a " + error_file_type());
+   throw file_error ("is a " + file_type());
 }
 
 inode_ptr base_file::mkfile (const string&) {
-   throw file_error ("is a " + error_file_type());
+   throw file_error ("is a " + file_type());
 }
+
+directory_entries& base_file::get_dirents() {
+   throw file_error ("is a " + file_type());
+}
+
 
 
 size_t plain_file::size() const {
@@ -114,5 +129,9 @@ inode_ptr directory::mkdir (const string& dirname) {
 inode_ptr directory::mkfile (const string& filename) {
    DEBUGF ('i', filename);
    return nullptr;
+}
+
+directory_entries& directory::get_dirents() {
+   return dirents;
 }
 

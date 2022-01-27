@@ -1,4 +1,4 @@
-// $Id: commands.cpp,v 1.23 2022-01-14 18:48:50-08 - - $
+// $Id: commands.cpp,v 1.26 2022-01-26 16:10:27-08 - - $
 
 #include "commands.h"
 #include "debug.h"
@@ -66,6 +66,12 @@ void fn_exit (inode_state& state, const wordvec& words) {
 void fn_ls (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words);
+   DEBUGS ('l', 
+      auto dirents = state.get_root()->get_dirents();
+      for (const auto& entry: dirents) {
+         cerr << "\"" << entry.first << "\"->" << entry.second << endl;
+      }
+    );
 }
 
 void fn_lsr (inode_state& state, const wordvec& words) {

@@ -3,7 +3,7 @@
 %%Title: ./virtual-trace.ps
 %%For: Wesley Mackey
 %%Creator: GNU Enscript 1.6.6
-%%CreationDate: Fri Jan 14 23:04:21 2022
+%%CreationDate: Mon Jan 24 14:07:41 2022
 %%Orientation: Portrait
 %%Pages: (atend)
 %%DocumentMedia: Letter 612 792 0 () ()
@@ -533,9 +533,9 @@ _S
 /ftail (virtual-trace.cpp) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/24/22) def
 /pagecountstr (/5) def
-/modtimestr (23:04:19) def
+/modtimestr (14:07:38) def
 /user_header_p true def
 /user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/misc) def
 /user_header_center_str () def
@@ -546,7 +546,7 @@ column_borders
 do_header
 32.4 694 M (1:) s
 52.2 694 M
-(// $Id: virtual-trace.cpp,v 1.19 2022-01-14 23:04:19-08 - - $) s
+(// $Id: virtual-trace.cpp,v 1.21 2022-01-24 14:07:38-08 - - $) s
 32.4 682 M (2:) s
 32.4 670 M (3:) s
 52.2 670 M
@@ -633,9 +633,9 @@ _S
 /ftail (virtual-trace.cpp) def
 % User defined strings:
 /pagenumstr (2) def
-/moddatestr (01/14/22) def
+/moddatestr (01/24/22) def
 /pagecountstr (/5) def
-/modtimestr (23:04:19) def
+/modtimestr (14:07:38) def
 /user_header_p true def
 /user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/misc) def
 /user_header_center_str () def
@@ -753,9 +753,9 @@ _S
 /ftail (virtual-trace.cpp) def
 % User defined strings:
 /pagenumstr (3) def
-/moddatestr (01/14/22) def
+/moddatestr (01/24/22) def
 /pagecountstr (/5) def
-/modtimestr (23:04:19) def
+/modtimestr (14:07:38) def
 /user_header_p true def
 /user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/misc) def
 /user_header_center_str () def
@@ -855,9 +855,9 @@ _S
 /ftail (virtual-trace.cpp) def
 % User defined strings:
 /pagenumstr (4) def
-/moddatestr (01/14/22) def
+/moddatestr (01/24/22) def
 /pagecountstr (/5) def
-/modtimestr (23:04:19) def
+/modtimestr (14:07:38) def
 /user_header_p true def
 /user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/misc) def
 /user_header_center_str () def
@@ -930,7 +930,7 @@ do_header
 (ostream& circle::print \(ostream& out\) const {) s
 19.2 406 M (122:) s
 52.2 406 M
-(   return this->object::print \(out\) << ",radius=" << radius;) s
+(   return this->object::print \(out\) << ", radius=" << radius;) s
 19.2 394 M (123:) s
 52.2 394 M
 (}) s
@@ -957,9 +957,9 @@ _S
 /ftail (virtual-trace.cpp) def
 % User defined strings:
 /pagenumstr (5) def
-/moddatestr (01/14/22) def
+/moddatestr (01/24/22) def
 /pagecountstr (/5) def
-/modtimestr (23:04:19) def
+/modtimestr (14:07:38) def
 /user_header_p true def
 /user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/misc) def
 /user_header_center_str () def
@@ -983,77 +983,74 @@ do_header
 52.2 634 M
 (int main\(\) {) s
 19.2 622 M (135:) s
-52.2 622 M
-(   cout << setprecision\(15\);) s
 19.2 610 M (136:) s
+52.2 610 M
+(   vector<shared_ptr<object>> vec;) s
 19.2 598 M (137:) s
 52.2 598 M
-(   vector<shared_ptr<object>> vec;) s
+(   LOG << "Before push_back ..." << endl;) s
 19.2 586 M (138:) s
 52.2 586 M
-(   LOG << "Before push_back ..." << endl;) s
+(   vec.push_back \(make_shared<circle> \( 5\)\);) s
 19.2 574 M (139:) s
 52.2 574 M
-(   vec.push_back \(make_shared<circle> \( 5\)\);) s
+(   vec.push_back \(make_shared<square> \( 5\)\);) s
 19.2 562 M (140:) s
 52.2 562 M
-(   vec.push_back \(make_shared<square> \( 5\)\);) s
+(   vec.push_back \(make_shared<circle> \(10\)\);) s
 19.2 550 M (141:) s
 52.2 550 M
-(   vec.push_back \(make_shared<circle> \(10\)\);) s
+(   vec.push_back \(make_shared<square> \(10\)\);) s
 19.2 538 M (142:) s
 52.2 538 M
-(   vec.push_back \(make_shared<square> \(10\)\);) s
-19.2 526 M (143:) s
-52.2 526 M
 (   cout << endl;) s
+19.2 526 M (143:) s
 19.2 514 M (144:) s
+52.2 514 M
+(   LOG << "Before for first for loop ..." << endl;) s
 19.2 502 M (145:) s
 52.2 502 M
-(   LOG << "Before for first for loop ..." << endl;) s
+(   for \(const auto& ptr: vec\) {) s
 19.2 490 M (146:) s
 52.2 490 M
-(   for \(const auto& ptr: vec\) {) s
+(      LOG << *ptr << " ...area=" << ptr->area\(\) << endl;) s
 19.2 478 M (147:) s
 52.2 478 M
-(      LOG << *ptr << " ...area=" << ptr->area\(\) << endl;) s
+(   }) s
 19.2 466 M (148:) s
 52.2 466 M
-(   }) s
-19.2 454 M (149:) s
-52.2 454 M
 (   cout << endl;) s
+19.2 454 M (149:) s
 19.2 442 M (150:) s
+52.2 442 M
+(   LOG << "Before pop_back for loop ..." << endl;) s
 19.2 430 M (151:) s
 52.2 430 M
-(   LOG << "Before pop_back for loop ..." << endl;) s
+(   vec.pop_back\(\);) s
 19.2 418 M (152:) s
 52.2 418 M
 (   vec.pop_back\(\);) s
 19.2 406 M (153:) s
 52.2 406 M
-(   vec.pop_back\(\);) s
-19.2 394 M (154:) s
-52.2 394 M
 (   cout << endl;) s
+19.2 394 M (154:) s
 19.2 382 M (155:) s
+52.2 382 M
+(   LOG << "Before return 0 ..." << endl;) s
 19.2 370 M (156:) s
 52.2 370 M
-(   LOG << "Before return 0 ..." << endl;) s
+(   return 0;) s
 19.2 358 M (157:) s
 52.2 358 M
-(   return 0;) s
-19.2 346 M (158:) s
-52.2 346 M
 (}) s
+19.2 346 M (158:) s
 19.2 334 M (159:) s
+52.2 334 M
+(//TEST// valgrind virtual-trace >virtual-trace.out 2>&1) s
 19.2 322 M (160:) s
 52.2 322 M
-(//TEST// valgrind virtual-trace >virtual-trace.out 2>&1) s
-19.2 310 M (161:) s
-52.2 310 M
 (//TEST// mkpspdf virtual-trace.ps virtual-trace.cpp virtual-trace.out) s
-19.2 298 M (162:) s
+19.2 310 M (161:) s
 _R
 S
 %%Page: (1) 6
@@ -1066,9 +1063,9 @@ _S
 /ftail (virtual-trace.out) def
 % User defined strings:
 /pagenumstr (1) def
-/moddatestr (01/14/22) def
+/moddatestr (01/24/22) def
 /pagecountstr (/1) def
-/modtimestr (23:04:21) def
+/modtimestr (14:07:41) def
 /user_header_p true def
 /user_header_left_str ($cse111-wm/Assignments/asg2-shell-fnptrs-oop/misc) def
 /user_header_center_str () def
@@ -1079,23 +1076,23 @@ column_borders
 do_header
 32.4 694 M (1:) s
 52.2 694 M
-(==32485== Memcheck, a memory error detector) s
+(==10829== Memcheck, a memory error detector) s
 32.4 682 M (2:) s
 52.2 682 M
-(==32485== Copyright \(C\) 2002-2017, and GNU GPL'd, by Julian Seward et al) s
+(==10829== Copyright \(C\) 2002-2017, and GNU GPL'd, by Julian Seward et al) s
 5 670 M
 (.) s
 32.4 658 M (3:) s
 52.2 658 M
-(==32485== Using Valgrind-3.17.0 and LibVEX; rerun with -h for copyright ) s
+(==10829== Using Valgrind-3.17.0 and LibVEX; rerun with -h for copyright ) s
 5 646 M
 (info) s
 32.4 634 M (4:) s
 52.2 634 M
-(==32485== Command: virtual-trace) s
+(==10829== Command: virtual-trace) s
 32.4 622 M (5:) s
 52.2 622 M
-(==32485== ) s
+(==10829== ) s
 32.4 610 M (6:) s
 52.2 610 M
 ([int main\(\)] Before push_back ...) s
@@ -1104,7 +1101,7 @@ do_header
 ([object::object\(\)] 0x5c45050->object:id=0) s
 32.4 586 M (8:) s
 52.2 586 M
-([circle::circle\(size_t\)] 0x5c45050->circle:id=0,radius=5) s
+([circle::circle\(size_t\)] 0x5c45050->circle:id=0, radius=5) s
 32.4 574 M (9:) s
 52.2 574 M
 ([object::object\(\)] 0x5c45270->object:id=1) s
@@ -1116,7 +1113,7 @@ do_header
 ([object::object\(\)] 0x5c454a0->object:id=2) s
 25.8 538 M (12:) s
 52.2 538 M
-([circle::circle\(size_t\)] 0x5c454a0->circle:id=2,radius=10) s
+([circle::circle\(size_t\)] 0x5c454a0->circle:id=2, radius=10) s
 25.8 526 M (13:) s
 52.2 526 M
 ([object::object\(\)] 0x5c456f0->object:id=3) s
@@ -1129,13 +1126,13 @@ do_header
 ([int main\(\)] Before for first for loop ...) s
 25.8 478 M (17:) s
 52.2 478 M
-([int main\(\)] 0x5c45050->circle:id=0,radius=5 ...area=78.5398163397448) s
+([int main\(\)] 0x5c45050->circle:id=0, radius=5 ...area=78.5398) s
 25.8 466 M (18:) s
 52.2 466 M
 ([int main\(\)] 0x5c45270->square:id=1, width=5 ...area=25) s
 25.8 454 M (19:) s
 52.2 454 M
-([int main\(\)] 0x5c454a0->circle:id=2,radius=10 ...area=314.159265358979) s
+([int main\(\)] 0x5c454a0->circle:id=2, radius=10 ...area=314.159) s
 25.8 442 M (20:) s
 52.2 442 M
 ([int main\(\)] 0x5c456f0->square:id=3, width=10 ...area=100) s
@@ -1151,7 +1148,7 @@ do_header
 ([virtual object::~object\(\)] 0x5c456f0->object:id=3) s
 25.8 382 M (25:) s
 52.2 382 M
-([virtual circle::~circle\(\)] 0x5c454a0->circle:id=2,radius=10) s
+([virtual circle::~circle\(\)] 0x5c454a0->circle:id=2, radius=10) s
 25.8 370 M (26:) s
 52.2 370 M
 ([virtual object::~object\(\)] 0x5c454a0->object:id=2) s
@@ -1161,7 +1158,7 @@ do_header
 ([int main\(\)] Before return 0 ...) s
 25.8 334 M (29:) s
 52.2 334 M
-([virtual circle::~circle\(\)] 0x5c45050->circle:id=0,radius=5) s
+([virtual circle::~circle\(\)] 0x5c45050->circle:id=0, radius=5) s
 25.8 322 M (30:) s
 52.2 322 M
 ([virtual object::~object\(\)] 0x5c45050->object:id=0) s
@@ -1173,31 +1170,31 @@ do_header
 ([virtual object::~object\(\)] 0x5c45270->object:id=1) s
 25.8 286 M (33:) s
 52.2 286 M
-(==32485== ) s
+(==10829== ) s
 25.8 274 M (34:) s
 52.2 274 M
-(==32485== HEAP SUMMARY:) s
+(==10829== HEAP SUMMARY:) s
 25.8 262 M (35:) s
 52.2 262 M
-(==32485==     in use at exit: 0 bytes in 0 blocks) s
+(==10829==     in use at exit: 0 bytes in 0 blocks) s
 25.8 250 M (36:) s
 52.2 250 M
-(==32485==   total heap usage: 47 allocs, 47 frees, 1,052 bytes allocated) s
+(==10829==   total heap usage: 47 allocs, 47 frees, 1,052 bytes allocated) s
 25.8 238 M (37:) s
 52.2 238 M
-(==32485== ) s
+(==10829== ) s
 25.8 226 M (38:) s
 52.2 226 M
-(==32485== All heap blocks were freed -- no leaks are possible) s
+(==10829== All heap blocks were freed -- no leaks are possible) s
 25.8 214 M (39:) s
 52.2 214 M
-(==32485== ) s
+(==10829== ) s
 25.8 202 M (40:) s
 52.2 202 M
-(==32485== For lists of detected and suppressed errors, rerun with: -s) s
+(==10829== For lists of detected and suppressed errors, rerun with: -s) s
 25.8 190 M (41:) s
 52.2 190 M
-(==32485== ERROR SUMMARY: 0 errors from 0 contexts \(suppressed: 0 from 0\)) s
+(==10829== ERROR SUMMARY: 0 errors from 0 contexts \(suppressed: 0 from 0\)) s
 _R
 S
 %%Trailer

@@ -1,9 +1,24 @@
-head	1.23;
+head	1.26;
 access;
 symbols;
 locks;
 comment	@// @;
 
+
+1.26
+date	2022.01.27.00.10.27;	author -;	state -;
+branches;
+next	1.25;
+
+1.25
+date	2022.01.27.00.07.49;	author -;	state -;
+branches;
+next	1.24;
+
+1.24
+date	2022.01.26.23.54.31;	author -;	state -;
+branches;
+next	1.23;
 
 1.23
 date	2022.01.15.02.48.50;	author -;	state -;
@@ -125,12 +140,12 @@ desc
 @@
 
 
-1.23
+1.26
 log
 @-
 @
 text
-@// $Id: commands.cpp,v 1.22 2021-10-21 20:58:15-07 - - $
+@// $Id: commands.cpp,v 1.25 2022-01-26 16:07:49-08 - - $
 
 #include "commands.h"
 #include "debug.h"
@@ -198,6 +213,12 @@ void fn_exit (inode_state& state, const wordvec& words) {
 void fn_ls (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words);
+   DEBUGS ('l', 
+      auto dirents = state.get_root()->get_dirents();
+      for (const auto& entry: dirents) {
+         cerr << "\"" << entry.first << "\"->" << entry.second << endl;
+      }
+    );
 }
 
 void fn_lsr (inode_state& state, const wordvec& words) {
@@ -236,6 +257,51 @@ void fn_rmr (inode_state& state, const wordvec& words) {
    DEBUGF ('c', words);
 }
 
+@
+
+
+1.25
+log
+@-
+@
+text
+@d1 1
+a1 1
+// $Id: commands.cpp,v 1.24 2022-01-26 15:49:55-08 - - $
+d69 6
+a74 5
+   DEBUGS ('ZZ
+   auto dirents = state.get_root()->get_dirents();
+   for (const auto& entry: dirents) {
+      DEBUGF ('l', "\"" << entry.first << " -> " << entry.second);
+   }
+@
+
+
+1.24
+log
+@-
+@
+text
+@d1 1
+a1 1
+// $Id: commands.cpp,v 1.23 2022-01-14 18:48:50-08 - - $
+d69 1
+d72 1
+a72 1
+      cerr << entry.first << ", " << entry.second << endl;
+@
+
+
+1.23
+log
+@-
+@
+text
+@d1 1
+a1 1
+// $Id: commands.cpp,v 1.22 2021-10-21 20:58:15-07 - - $
+d69 4
 @
 
 

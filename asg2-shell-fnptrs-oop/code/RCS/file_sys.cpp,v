@@ -1,9 +1,19 @@
-head	1.11;
+head	1.13;
 access;
 symbols;
 locks;
 comment	@// @;
 
+
+1.13
+date	2022.01.27.00.10.48;	author -;	state -;
+branches;
+next	1.12;
+
+1.12
+date	2022.01.26.21.24.45;	author -;	state -;
+branches;
+next	1.11;
 
 1.11
 date	2022.01.15.02.48.50;	author -;	state -;
@@ -65,12 +75,12 @@ desc
 @@
 
 
-1.11
+1.13
 log
 @-
 @
 text
-@// $Id: file_sys.cpp,v 1.10 2021-04-10 14:23:40-07 - - $
+@// $Id: file_sys.cpp,v 1.13 2022-01-26 15:49:55-08 - - $
 
 #include <cassert>
 #include <iostream>
@@ -93,8 +103,13 @@ ostream& operator<< (ostream& out, file_type type) {
 }
 
 inode_state::inode_state() {
+   root = cwd = make_shared<inode> (file_type::DIRECTORY_TYPE);
+   directory_entries& dirents = root->get_dirents();
+   dirents.insert (dirent_type (".", root));
+   dirents.insert (dirent_type ("..", root));
    DEBUGF ('i', "root = " << root << ", cwd = " << cwd
-          << ", prompt = \"" << prompt() << "\"");
+           << ", prompt = \"" << prompt() << "\""
+           << ", file_type = " << root->contents->file_type());
 }
 
 const string& inode_state::prompt() const { return prompt_; }
@@ -127,30 +142,40 @@ size_t inode::get_inode_nr() const {
    return inode_nr;
 }
 
+directory_entries& inode::get_dirents() {
+   return contents->get_dirents();
+}
+
+
 
 file_error::file_error (const string& what):
             runtime_error (what) {
 }
 
 const wordvec& base_file::readfile() const {
-   throw file_error ("is a " + error_file_type());
+   throw file_error ("is a " + file_type());
 }
 
 void base_file::writefile (const wordvec&) {
-   throw file_error ("is a " + error_file_type());
+   throw file_error ("is a " + file_type());
 }
 
 void base_file::remove (const string&) {
-   throw file_error ("is a " + error_file_type());
+   throw file_error ("is a " + file_type());
 }
 
 inode_ptr base_file::mkdir (const string&) {
-   throw file_error ("is a " + error_file_type());
+   throw file_error ("is a " + file_type());
 }
 
 inode_ptr base_file::mkfile (const string&) {
-   throw file_error ("is a " + error_file_type());
+   throw file_error ("is a " + file_type());
 }
+
+directory_entries& base_file::get_dirents() {
+   throw file_error ("is a " + file_type());
+}
+
 
 
 size_t plain_file::size() const {
@@ -188,6 +213,57 @@ inode_ptr directory::mkfile (const string& filename) {
    return nullptr;
 }
 
+directory_entries& directory::get_dirents() {
+   return dirents;
+}
+
+@
+
+
+1.12
+log
+@-
+@
+text
+@d1 1
+a1 1
+// $Id: file_sys.cpp,v 1.11 2022-01-14 18:48:50-08 - - $
+d24 4
+d29 2
+a30 1
+          << ", prompt = \"" << prompt() << "\"");
+d74 1
+a74 1
+   throw file_error ("is a " + error_file_type());
+d78 1
+a78 1
+   throw file_error ("is a " + error_file_type());
+d82 1
+a82 1
+   throw file_error ("is a " + error_file_type());
+d86 1
+a86 1
+   throw file_error ("is a " + error_file_type());
+d90 1
+a90 1
+   throw file_error ("is a " + error_file_type());
+d94 1
+a94 1
+   throw file_error ("is a " + error_file_type());
+@
+
+
+1.11
+log
+@-
+@
+text
+@d1 1
+a1 1
+// $Id: file_sys.cpp,v 1.10 2021-04-10 14:23:40-07 - - $
+d58 5
+d88 5
+d127 4
 @
 
 

@@ -1,4 +1,4 @@
-// $Id: file_sys.h,v 1.11 2021-12-20 12:55:34-08 - - $
+// $Id: file_sys.h,v 1.13 2022-01-26 16:10:48-08 - - $
 
 #ifndef INODE_H
 #define INODE_H
@@ -22,6 +22,8 @@ class plain_file;
 class directory;
 using inode_ptr = shared_ptr<inode>;
 using base_file_ptr = shared_ptr<base_file>;
+using directory_entries = map<string,inode_ptr>;
+using dirent_type = directory_entries::value_type;
 ostream& operator<< (ostream&, file_type);
 
 
@@ -43,6 +45,7 @@ class inode_state {
       inode_state();
       const string& prompt() const;
       void prompt (const string&);
+      const inode_ptr get_root() const { return root; }
 };
 
 // class inode -
@@ -70,6 +73,7 @@ class inode {
       inode& operator= (const inode&) = delete;
       inode (file_type);
       size_t get_inode_nr() const;
+      directory_entries& get_dirents();
 };
 
 
@@ -84,9 +88,11 @@ class file_error: public runtime_error {
 };
 
 class base_file {
+   friend class inode_state;
+   friend class inode;
    protected:
       base_file() = default;
-      virtual const string& error_file_type() const = 0;
+      virtual const string& file_type() const = 0;
    public:
       virtual ~base_file() = default;
       base_file (const base_file&) = delete;
@@ -97,6 +103,7 @@ class base_file {
       virtual void remove (const string& filename);
       virtual inode_ptr mkdir (const string& dirname);
       virtual inode_ptr mkfile (const string& filename);
+      virtual directory_entries& get_dirents();
 };
 
 // class plain_file -
@@ -111,7 +118,7 @@ class base_file {
 class plain_file: public base_file {
    private:
       wordvec data;
-      virtual const string& error_file_type() const override {
+      virtual const string& file_type() const override {
          static const string result = "plain file";
          return result;
       }
@@ -142,8 +149,8 @@ class plain_file: public base_file {
 class directory: public base_file {
    private:
       // Must be a map, not unordered_map, so printing is lexicographic
-      map<string,inode_ptr> dirents;
-      virtual const string& error_file_type() const override {
+      directory_entries dirents;
+      virtual const string& file_type() const override {
          static const string result = "directory";
          return result;
       }
@@ -152,6 +159,7 @@ class directory: public base_file {
       virtual void remove (const string& filename) override;
       virtual inode_ptr mkdir (const string& dirname) override;
       virtual inode_ptr mkfile (const string& filename) override;
+      virtual directory_entries& get_dirents() override;
 };
 
 #endif

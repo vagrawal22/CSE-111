@@ -1,9 +1,19 @@
-head	1.11;
+head	1.13;
 access;
 symbols;
 locks;
 comment	@ * @;
 
+
+1.13
+date	2022.01.27.00.10.48;	author -;	state -;
+branches;
+next	1.12;
+
+1.12
+date	2022.01.26.21.24.43;	author -;	state -;
+branches;
+next	1.11;
 
 1.11
 date	2021.12.20.20.55.34;	author -;	state -;
@@ -65,12 +75,12 @@ desc
 @@
 
 
-1.11
+1.13
 log
 @-
 @
 text
-@// $Id: file_sys.h,v 1.10 2021-10-29 21:18:11-07 - - $
+@// $Id: file_sys.h,v 1.13 2022-01-26 15:49:55-08 - - $
 
 #ifndef INODE_H
 #define INODE_H
@@ -94,6 +104,8 @@ class plain_file;
 class directory;
 using inode_ptr = shared_ptr<inode>;
 using base_file_ptr = shared_ptr<base_file>;
+using directory_entries = map<string,inode_ptr>;
+using dirent_type = directory_entries::value_type;
 ostream& operator<< (ostream&, file_type);
 
 
@@ -115,6 +127,7 @@ class inode_state {
       inode_state();
       const string& prompt() const;
       void prompt (const string&);
+      const inode_ptr get_root() const { return root; }
 };
 
 // class inode -
@@ -142,6 +155,7 @@ class inode {
       inode& operator= (const inode&) = delete;
       inode (file_type);
       size_t get_inode_nr() const;
+      directory_entries& get_dirents();
 };
 
 
@@ -156,9 +170,11 @@ class file_error: public runtime_error {
 };
 
 class base_file {
+   friend class inode_state;
+   friend class inode;
    protected:
       base_file() = default;
-      virtual const string& error_file_type() const = 0;
+      virtual const string& file_type() const = 0;
    public:
       virtual ~base_file() = default;
       base_file (const base_file&) = delete;
@@ -169,6 +185,7 @@ class base_file {
       virtual void remove (const string& filename);
       virtual inode_ptr mkdir (const string& dirname);
       virtual inode_ptr mkfile (const string& filename);
+      virtual directory_entries& get_dirents();
 };
 
 // class plain_file -
@@ -183,7 +200,7 @@ class base_file {
 class plain_file: public base_file {
    private:
       wordvec data;
-      virtual const string& error_file_type() const override {
+      virtual const string& file_type() const override {
          static const string result = "plain file";
          return result;
       }
@@ -214,8 +231,8 @@ class plain_file: public base_file {
 class directory: public base_file {
    private:
       // Must be a map, not unordered_map, so printing is lexicographic
-      map<string,inode_ptr> dirents;
-      virtual const string& error_file_type() const override {
+      directory_entries dirents;
+      virtual const string& file_type() const override {
          static const string result = "directory";
          return result;
       }
@@ -224,10 +241,52 @@ class directory: public base_file {
       virtual void remove (const string& filename) override;
       virtual inode_ptr mkdir (const string& dirname) override;
       virtual inode_ptr mkfile (const string& filename) override;
+      virtual directory_entries& get_dirents() override;
 };
 
 #endif
 
+@
+
+
+1.12
+log
+@-
+@
+text
+@d1 1
+a1 1
+// $Id: file_sys.h,v 1.11 2021-12-20 12:55:34-08 - - $
+d26 1
+d48 1
+d91 2
+d95 1
+a95 1
+      virtual const string& error_file_type() const = 0;
+d121 1
+a121 1
+      virtual const string& error_file_type() const override {
+d153 1
+a153 1
+      virtual const string& error_file_type() const override {
+@
+
+
+1.11
+log
+@-
+@
+text
+@d1 1
+a1 1
+// $Id: file_sys.h,v 1.10 2021-10-29 21:18:11-07 - - $
+d25 1
+d74 1
+d102 1
+d148 1
+a148 1
+      map<string,inode_ptr> dirents;
+d158 1
 @
 
 
