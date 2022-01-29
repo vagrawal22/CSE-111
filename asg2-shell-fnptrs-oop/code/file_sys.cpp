@@ -9,7 +9,7 @@ using namespace std;
 #include "debug.h"
 #include "file_sys.h"
 
-size_t inode::next_inode_nr {1};
+size_t inode::next_inode_nr {1}; //next inode number for root
 
 ostream& operator<< (ostream& out, file_type type) {
    switch (type) {
@@ -23,8 +23,9 @@ ostream& operator<< (ostream& out, file_type type) {
 inode_state::inode_state() {
    root = cwd = make_shared<inode> (file_type::DIRECTORY_TYPE);
    directory_entries& dirents = root->get_dirents();
-   dirents.insert (dirent_type (".", root));
+   dirents.insert (dirent_type (".", root)); //inode number
    dirents.insert (dirent_type ("..", root));
+   // cout << "root = " << root << endl; 
    DEBUGF ('i', "root = " << root << ", cwd = " << cwd
            << ", prompt = \"" << prompt() << "\""
            << ", file_type = " << root->contents->file_type());
@@ -37,7 +38,7 @@ void inode_state::prompt (const string& new_prompt) {
 }
 
 ostream& operator<< (ostream& out, const inode_state& state) {
-   out << "inode_state: root = " << state.root
+  out << "inode_state: root = " << state.root
        << ", cwd = " << state.cwd;
    return out;
 }
@@ -52,18 +53,20 @@ inode::inode(file_type type): inode_nr (next_inode_nr++) {
            break;
       default: assert (false);
    }
+   cout << "inode number: " << inode_nr << endl;
    DEBUGF ('i', "inode " << inode_nr << ", type = " << type);
 }
 
+//get inode number
 size_t inode::get_inode_nr() const {
    DEBUGF ('i', "inode = " << inode_nr);
    return inode_nr;
 }
 
+//returns the number of dirents
 directory_entries& inode::get_dirents() {
    return contents->get_dirents();
 }
-
 
 
 file_error::file_error (const string& what):
@@ -86,8 +89,11 @@ inode_ptr base_file::mkdir (const string&) {
    throw file_error ("is a " + file_type());
 }
 
-inode_ptr base_file::mkfile (const string&) {
+inode_ptr base_file::mkfile (const string& filename) {
+   cout << "name = " << filename << endl; 
    throw file_error ("is a " + file_type());
+   //inode_ptr new_inode;
+   //new_inode = make_shared<inode> (file_type::DIRECTORY_TYPE);
 }
 
 directory_entries& base_file::get_dirents() {

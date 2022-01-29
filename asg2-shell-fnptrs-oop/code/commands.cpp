@@ -41,7 +41,22 @@ int exit_status_message() {
 }
 
 
-void fn_cat (inode_state& state, const wordvec& words) {
+void fn_cat (inode_state& state, const wordvec& words) { 
+   string filename = words.at(1);
+   cout << "in cat" << endl;
+   inode_ptr cwd;
+   cwd = state.get_cwd();
+   //cout << "cwd = " << state.get_cwd() << endl; 
+   if(!cwd->get_dirents().contains(filename)){
+      throw command_error ("cat: " + filename + ": No such file or directory");
+      return;
+   }else{
+      inode_ptr file_node;
+      file_node = cwd->get_dirents().find(filename)->second;
+      if(file_node->get_contents()->file_type() == file_type::DIRECTORY_TYPE){
+         throw command_error ("cat: " + filename + ": No such file or directory");
+      }
+   }
    DEBUGF ('c', state);
    DEBUGF ('c', words);
 }

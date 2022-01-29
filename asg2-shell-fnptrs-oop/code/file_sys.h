@@ -46,6 +46,7 @@ class inode_state {
       const string& prompt() const;
       void prompt (const string&);
       const inode_ptr get_root() const { return root; }
+      const inode_ptr get_cwd() const { return cwd; } //return cwd
 };
 
 // class inode -
@@ -64,9 +65,9 @@ class inode_state {
 class inode {
    friend class inode_state;
    private:
-      static size_t next_inode_nr;
-      size_t inode_nr;
-      base_file_ptr contents;
+      static size_t next_inode_nr; //next inode number
+      size_t inode_nr; //inode number
+      base_file_ptr contents; //map from file names to inodes from a directory and texts for a file
    public:
       inode() = delete;
       inode (const inode&) = delete;
@@ -74,6 +75,7 @@ class inode {
       inode (file_type);
       size_t get_inode_nr() const;
       directory_entries& get_dirents();
+      const base_file_ptr get_contents() const { return contents; } 
 };
 
 
