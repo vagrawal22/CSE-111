@@ -128,7 +128,7 @@ void plain_file::writefile (const wordvec& words) {
    //cout << to_string(words.size()) << endl;
    int i = 0;
    for(string it: words) {
-      if(i >= 2) data.push_back(it);
+      if(i >= 1) data.push_back(it);
       i++;
    }
    //data = words;

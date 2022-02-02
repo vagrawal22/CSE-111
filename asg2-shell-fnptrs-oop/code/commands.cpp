@@ -42,25 +42,25 @@ int exit_status_message() {
 
 
 void fn_cat (inode_state& state, const wordvec& words) { 
+   if(words.size() == 1) { // CHECK!
+      throw command_error ("cat: No file or directory specified");
+   }
    string filename = words.at(1);
-   cout << "in cat" << endl;
    inode_ptr cwd;
    cwd = state.get_cwd();
+   inode_ptr file_ptr;
+   file_ptr = cwd->get_dirents().find(filename)->second;
    //cout << "cwd = " << state.get_cwd() << endl; 
    if(!cwd->get_dirents().contains(filename)){
       throw command_error ("cat: " + filename + 
                 ": No such file or directory");
       return;
-   }else{
-      inode_ptr file_node;
-      file_node = cwd->get_dirents().find(filename)->second;
-      /*if(file_node->get_contents()->file_type() == DIRECTORY_TYPE){
-         throw command_error ("cat: " + filename + 
-                ": No such file or directory"); // CHECK!
-      } else {
-         // Print out file
-      }*/
+   }else if(file_ptr->get_file_type() == true) {
+      throw command_error ("cat: " + filename + ": Is a directory");
+   } else {
+      fn_echo(state,file_ptr->get_contents()->readfile());
    }
+   
    DEBUGF ('c', state);
    DEBUGF ('c', words);
 }
@@ -104,15 +104,14 @@ void fn_make (inode_state& state, const wordvec& words) {
    DEBUGF ('c', words);
    string filename = words.at(1); // Get the file name
    inode_ptr cwd; // Pointer to cwd
-   //inode_ptr file_node;
+
    cwd = state.get_cwd();
    //Check to see if file already exists
    if(cwd->get_dirents().contains(filename)) {
       // File exists
       inode_ptr existing_file_ptr;
       existing_file_ptr = cwd->get_dirents().find(filename)->second;
-      //cout << "existing id number: " << to_string(existing_file_ptr->get_inode_nr()) << endl;
-      //cout << "file type: " << to_string(existing_file_ptr->get_file_type()) << endl;
+
       if(existing_file_ptr->get_file_type() == true) { // is a directory
          throw command_error ("make: Nothing to be done for '" 
                              + filename + "'.");        
@@ -122,23 +121,49 @@ void fn_make (inode_state& state, const wordvec& words) {
       }
    } else {
       // Making file and writing to it
-      //cout << "we are making a new file" << endl;
       inode_ptr new_file = cwd->get_contents()->mkfile(filename);
       directory_entries& dirents = cwd->get_dirents();
       dirents.insert(dirent_type(filename, new_file));
       new_file->get_contents()->writefile(words);
-      //cout << "file type: " << to_string(new_file->get_file_type()) << endl;
    }
 }
 
 void fn_mkdir (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
-   DEBUGF ('c', words);  
+   DEBUGF ('c', words); 
+   string dirname = words.at(1);
+   inode_ptr cwd;
+   
+   cwd = state.get_cwd();
+   // Check to see if directory exists
+   if(cwd->get_dirents().contains(dirname)) {
+      // Directory/file exists
+      throw command_error("mkdir: " + dirname + ": File exists");
+   } // CHECK STILL NEED TO COMPLETE PATHNAME TO PARENT!!!
+   else {
+      inode_ptr new_dir = cwd->get_contents()->mkdir(dirname);
+      directory_entries& dirents = cwd->get_dirents();
+      dirents.insert(dirent_type(dirname, new_dir));
+
+      directory_entries& dir_dirents = new_dir->get_dirents();
+      dir_dirents.insert(dirent_type(".", new_dir));
+      dir_dirents.insert(dirent_type("..", new_dir));
+   }
 }
 
 void fn_prompt (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words);
+   string result = "";
+   int index = 0;
+   for(string i: words) {
+      if(index >= 1) {
+         result += i;
+         result += " ";
+      }
+      index++;
+   }
+   state.prompt(result);
 }
 
 void fn_pwd (inode_state& state, const wordvec& words) {
