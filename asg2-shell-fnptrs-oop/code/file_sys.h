@@ -65,6 +65,7 @@ class inode_state {
 class inode {
    friend class inode_state;
    private:
+      bool file_type_bool; // Created by us 
       static size_t next_inode_nr; //next inode number
       size_t inode_nr; //inode number
       base_file_ptr contents; //map from file names to inodes from a directory and texts for a file
@@ -75,7 +76,8 @@ class inode {
       inode (file_type);
       size_t get_inode_nr() const;
       directory_entries& get_dirents();
-      const base_file_ptr get_contents() const { return contents; } 
+      const base_file_ptr get_contents() const { return contents; }
+      bool get_file_type() const; // Returns file type 
 };
 
 
@@ -128,6 +130,7 @@ class plain_file: public base_file {
       virtual size_t size() const override;
       virtual const wordvec& readfile() const override;
       virtual void writefile (const wordvec& newdata) override;
+      //const bool get_file_type() const { return false;} // False = plain type
 };
 
 // class directory -
@@ -162,6 +165,7 @@ class directory: public base_file {
       virtual inode_ptr mkdir (const string& dirname) override;
       virtual inode_ptr mkfile (const string& filename) override;
       virtual directory_entries& get_dirents() override;
+      //const bool get_file_type() const { return true;} // True = directory type
 };
 
 #endif

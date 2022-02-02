@@ -48,14 +48,18 @@ void fn_cat (inode_state& state, const wordvec& words) {
    cwd = state.get_cwd();
    //cout << "cwd = " << state.get_cwd() << endl; 
    if(!cwd->get_dirents().contains(filename)){
-      throw command_error ("cat: " + filename + ": No such file or directory");
+      throw command_error ("cat: " + filename + 
+                ": No such file or directory");
       return;
    }else{
       inode_ptr file_node;
       file_node = cwd->get_dirents().find(filename)->second;
-      if(file_node->get_contents()->file_type() == file_type::DIRECTORY_TYPE){
-         throw command_error ("cat: " + filename + ": No such file or directory");
-      }
+      /*if(file_node->get_contents()->file_type() == DIRECTORY_TYPE){
+         throw command_error ("cat: " + filename + 
+                ": No such file or directory"); // CHECK!
+      } else {
+         // Print out file
+      }*/
    }
    DEBUGF ('c', state);
    DEBUGF ('c', words);
@@ -98,11 +102,38 @@ void fn_lsr (inode_state& state, const wordvec& words) {
 void fn_make (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words);
+   string filename = words.at(1); // Get the file name
+   inode_ptr cwd; // Pointer to cwd
+   //inode_ptr file_node;
+   cwd = state.get_cwd();
+   //Check to see if file already exists
+   if(cwd->get_dirents().contains(filename)) {
+      // File exists
+      inode_ptr existing_file_ptr;
+      existing_file_ptr = cwd->get_dirents().find(filename)->second;
+      //cout << "existing id number: " << to_string(existing_file_ptr->get_inode_nr()) << endl;
+      //cout << "file type: " << to_string(existing_file_ptr->get_file_type()) << endl;
+      if(existing_file_ptr->get_file_type() == true) { // is a directory
+         throw command_error ("make: Nothing to be done for '" 
+                             + filename + "'.");        
+      } else {
+         // Replace contents
+         existing_file_ptr->get_contents()->writefile(words);
+      }
+   } else {
+      // Making file and writing to it
+      //cout << "we are making a new file" << endl;
+      inode_ptr new_file = cwd->get_contents()->mkfile(filename);
+      directory_entries& dirents = cwd->get_dirents();
+      dirents.insert(dirent_type(filename, new_file));
+      new_file->get_contents()->writefile(words);
+      //cout << "file type: " << to_string(new_file->get_file_type()) << endl;
+   }
 }
 
 void fn_mkdir (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
-   DEBUGF ('c', words);
+   DEBUGF ('c', words);  
 }
 
 void fn_prompt (inode_state& state, const wordvec& words) {

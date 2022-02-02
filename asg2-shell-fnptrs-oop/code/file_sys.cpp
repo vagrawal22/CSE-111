@@ -46,13 +46,16 @@ ostream& operator<< (ostream& out, const inode_state& state) {
 inode::inode(file_type type): inode_nr (next_inode_nr++) {
    switch (type) {
       case file_type::PLAIN_TYPE:
+           file_type_bool = false;
            contents = make_shared<plain_file>();
            break;
       case file_type::DIRECTORY_TYPE:
+           file_type_bool = true;
            contents = make_shared<directory>();
            break;
       default: assert (false);
    }
+   
    cout << "inode number: " << inode_nr << endl;
    DEBUGF ('i', "inode " << inode_nr << ", type = " << type);
 }
@@ -61,6 +64,11 @@ inode::inode(file_type type): inode_nr (next_inode_nr++) {
 size_t inode::get_inode_nr() const {
    DEBUGF ('i', "inode = " << inode_nr);
    return inode_nr;
+}
+
+bool inode::get_file_type() const{ 
+   //if(file_type_bool == true) return "DIRECTORY";
+   return file_type_bool;
 }
 
 //returns the number of dirents
@@ -89,8 +97,8 @@ inode_ptr base_file::mkdir (const string&) {
    throw file_error ("is a " + file_type());
 }
 
-inode_ptr base_file::mkfile (const string& filename) {
-   cout << "name = " << filename << endl; 
+inode_ptr base_file::mkfile (const string&) {
+   //cout << "name = " << filename << endl; 
    throw file_error ("is a " + file_type());
    //inode_ptr new_inode;
    //new_inode = make_shared<inode> (file_type::DIRECTORY_TYPE);
@@ -115,6 +123,21 @@ const wordvec& plain_file::readfile() const {
 
 void plain_file::writefile (const wordvec& words) {
    DEBUGF ('i', words);
+   //cout << "hi" << endl;
+   data.clear();
+   //cout << to_string(words.size()) << endl;
+   int i = 0;
+   for(string it: words) {
+      if(i >= 2) data.push_back(it);
+      i++;
+   }
+   //data = words;
+   /*cout << "data vec:" << endl;
+   for(string it: data) {
+      cout << it << " ";
+   }
+   cout << endl;
+   cout << to_string(data.size()) << endl;*/
 }
 
 size_t directory::size() const {
@@ -129,12 +152,18 @@ void directory::remove (const string& filename) {
 
 inode_ptr directory::mkdir (const string& dirname) {
    DEBUGF ('i', dirname);
-   return nullptr;
+   cout << "Hi im making a directory" << endl;
+   inode_ptr new_dir {nullptr};
+   new_dir = make_shared<inode> (file_type:: DIRECTORY_TYPE);
+   return new_dir;
 }
 
 inode_ptr directory::mkfile (const string& filename) {
    DEBUGF ('i', filename);
-   return nullptr;
+   //cout << "Hi im making a file" << endl;
+   inode_ptr new_file {nullptr};
+   new_file = make_shared<inode> (file_type::PLAIN_TYPE);
+   return new_file;
 }
 
 directory_entries& directory::get_dirents() {
