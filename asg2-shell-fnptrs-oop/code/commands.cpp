@@ -45,9 +45,35 @@ void fn_cat (inode_state& state, const wordvec& words) {
    if(words.size() == 1) { // CHECK!
       throw command_error ("cat: No file or directory specified");
    }
-   string filename = words.at(1);
-   inode_ptr cwd;
-   cwd = state.get_cwd();
+   string pathname = words.at(1);
+   inode_ptr curr_dir;
+   if(pathname[0] == '/'){
+      curr_dir = state.get_root();
+   }else{
+      curr_dir = state.get_cwd();
+   }
+   size_t i = 0;
+   wordvec data = split(pathname, "/");
+   while(i < data.size()){
+      if(!curr_dir->get_dirents().contains(data.at(i))){
+         throw command_error("cat: " + pathname + 
+                            ": No such file or directory");
+      }
+      inode_ptr ptr = curr_dir->get_dirents().find(data.at(i))
+                           ->second;
+      curr_dir = ptr;
+      if(curr_dir->get_file_type() == false && i != data.size() - 1){
+         throw command_error("ls: "
+                             + pathname + ": Not a directory");
+      }
+      i++;
+   }
+   if(curr_dir->get_file_type() == true && i != data.size() - 1){
+      throw command_error("cat: " + pathname +
+                                 ": Is a directory");
+   }
+   fn_echo(state, curr_dir->get_contents()->readfile());
+   /**cwd = state.get_cwd();
    inode_ptr file_ptr;
    file_ptr = cwd->get_dirents().find(filename)->second;
    //cout << "cwd = " << state.get_cwd() << endl; 
@@ -59,7 +85,7 @@ void fn_cat (inode_state& state, const wordvec& words) {
       throw command_error ("cat: " + filename + ": Is a directory");
    } else {
       fn_echo(state,file_ptr->get_contents()->readfile());
-   }
+   }**/
    
    DEBUGF ('c', state);
    DEBUGF ('c', words);
@@ -193,10 +219,15 @@ void fn_ls (inode_state& state, const wordvec& words) {
              if(!curr_dir->get_dirents().contains(data.at(i))) {
                 throw command_error ("ls: " + requested_path + 
                 ": No such file or directory");
-             } else { // exists
+             }else{
+             
                 inode_ptr ptr = curr_dir->get_dirents().find
                                   (data.at(i))->second;
-                curr_dir = ptr; 
+                curr_dir = ptr;
+             }  
+             if(curr_dir->get_file_type() == false && i != data.size() - 1){
+                throw command_error("ls: "
+                             + requested_path + ": Not a directory");
              }
              i++;
           } 
@@ -286,6 +317,7 @@ void fn_mkdir (inode_state& state, const wordvec& words) {
       directory_entries& dir_dirents = new_dir->get_dirents();
       dir_dirents.insert(dirent_type(".", new_dir));
       dir_dirents.insert(dirent_type("..", cwd));
+      new_dir->add_to_inode_path(dirname);
       for(auto dir: dir_dirents) {
          cout << dir.first << " ";
       }
@@ -309,6 +341,20 @@ void fn_prompt (inode_state& state, const wordvec& words) {
 }
 
 void fn_pwd (inode_state& state, const wordvec& words) {
+   inode_ptr curr_dir = state.get_cwd();
+   if(curr_dir == state.get_root()){
+      cout << "/" << endl;
+   }
+   if(words.size() > 1){
+      throw command_error("pwd: too many arguments");
+   }
+   string total_path = "";
+   while(curr_dir != state.get_root()){
+      total_path = curr_dir->get_inode_path() + total_path;
+      inode_ptr ptr = curr_dir->get_dirents().find("..")->second;
+      curr_dir = ptr;
+   }
+   cout << total_path << endl;
    DEBUGF ('c', state);
    DEBUGF ('c', words);
 }

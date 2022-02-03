@@ -66,7 +66,8 @@ class inode_state {
 class inode {
    friend class inode_state;
    private:
-      bool file_type_bool; // Created by us 
+      bool file_type_bool; // Created by us
+      string inode_path = ""; //stores file name
       static size_t next_inode_nr; //next inode number
       size_t inode_nr; //inode number
       base_file_ptr contents; //map from file names to inodes from a directory and texts for a file
@@ -78,7 +79,9 @@ class inode {
       size_t get_inode_nr() const;
       directory_entries& get_dirents();
       const base_file_ptr get_contents() const { return contents; }
-      bool get_file_type() const; // Returns file type 
+      bool get_file_type() const; // Returns file type
+      void add_to_inode_path(string new_path) { inode_path = inode_path + "/" + new_path;}
+      string get_inode_path() const { return inode_path; } //get inode name
 };
 
 
