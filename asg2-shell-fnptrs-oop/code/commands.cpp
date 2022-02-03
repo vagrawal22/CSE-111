@@ -45,48 +45,36 @@ void fn_cat (inode_state& state, const wordvec& words) {
    if(words.size() == 1) { // CHECK!
       throw command_error ("cat: No file or directory specified");
    }
-   string pathname = words.at(1);
-   inode_ptr curr_dir;
-   if(pathname[0] == '/'){
-      curr_dir = state.get_root();
-   }else{
-      curr_dir = state.get_cwd();
-   }
-   size_t i = 0;
-   wordvec data = split(pathname, "/");
-   while(i < data.size()){
-      if(!curr_dir->get_dirents().contains(data.at(i))){
-         throw command_error("cat: " + pathname + 
+   for(size_t index = 1; index < words.size(); index++) {
+      string pathname = words.at(index);
+      inode_ptr curr_dir;
+      if(pathname[0] == '/'){
+         curr_dir = state.get_root();
+      }else{
+         curr_dir = state.get_cwd();
+      }
+      size_t i = 0;
+      wordvec data = split(pathname, "/");
+      while(i < data.size()){
+         if(!curr_dir->get_dirents().contains(data.at(i))){
+            throw command_error("cat: " + pathname + 
                             ": No such file or directory");
-      }
-      inode_ptr ptr = curr_dir->get_dirents().find(data.at(i))
+         }
+         inode_ptr ptr = curr_dir->get_dirents().find(data.at(i))
                            ->second;
-      curr_dir = ptr;
-      if(curr_dir->get_file_type() == false && i != data.size() - 1){
-         throw command_error("ls: "
+         curr_dir = ptr;
+         if(curr_dir->get_file_type() == false && i != data.size() - 1){
+            throw command_error("ls: "
                              + pathname + ": Not a directory");
+         }
+         i++;
       }
-      i++;
-   }
-   if(curr_dir->get_file_type() == true && i != data.size() - 1){
-      throw command_error("cat: " + pathname +
+      if(curr_dir->get_file_type() == true && i != data.size() - 1){
+         throw command_error("cat: " + pathname +
                                  ": Is a directory");
+      }
+      fn_echo(state, curr_dir->get_contents()->readfile());
    }
-   fn_echo(state, curr_dir->get_contents()->readfile());
-   /**cwd = state.get_cwd();
-   inode_ptr file_ptr;
-   file_ptr = cwd->get_dirents().find(filename)->second;
-   //cout << "cwd = " << state.get_cwd() << endl; 
-   if(!cwd->get_dirents().contains(filename)){
-      throw command_error ("cat: " + filename + 
-                ": No such file or directory");
-      return;
-   }else if(file_ptr->get_file_type() == true) {
-      throw command_error ("cat: " + filename + ": Is a directory");
-   } else {
-      fn_echo(state,file_ptr->get_contents()->readfile());
-   }**/
-   
    DEBUGF ('c', state);
    DEBUGF ('c', words);
 }
@@ -152,6 +140,10 @@ void fn_echo (inode_state& state, const wordvec& words) {
 void fn_exit (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words);
+   if(words.size() > 1) {
+      int stat = stoi(words.at(1));
+      exec::status(stat);
+   }
    throw ysh_exit();
 }
 

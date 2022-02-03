@@ -33,6 +33,7 @@ void exec::execname (const string& argv0) {
 }
 
 void exec::status (int status) {
+   status &= 0xFF;
    if (status_ < status) status_ = status;
 }
 
