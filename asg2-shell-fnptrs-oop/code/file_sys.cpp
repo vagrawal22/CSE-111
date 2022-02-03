@@ -160,6 +160,7 @@ size_t directory::size() const {
 
 void directory::remove (const string& filename) {
    DEBUGF ('i', filename);
+   dirents.clear();
 }
 
 inode_ptr directory::mkdir (const string& dirname) {

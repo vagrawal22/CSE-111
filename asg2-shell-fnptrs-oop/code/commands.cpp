@@ -359,9 +359,44 @@ void fn_pwd (inode_state& state, const wordvec& words) {
    DEBUGF ('c', words);
 }
 
-void fn_rm (inode_state& state, const wordvec& words) {
+void fn_rm (inode_state& state, const wordvec& words) {  
    DEBUGF ('c', state);
    DEBUGF ('c', words);
+   inode_ptr curr_dir;
+   inode_ptr parent = nullptr;
+   string path = words.at(1);
+   if(path[0] == '/'){
+      curr_dir = state.get_root();
+   }else{
+      curr_dir = state.get_cwd();
+   }
+   size_t i = 0;
+   wordvec data = split(path, "/");
+   while(i < data.size()){
+      if(!curr_dir->get_dirents().contains(data.at(i))){
+         throw command_error("rm: " + path
+                     + ": No such file or directory");
+      }
+      parent = curr_dir;
+      inode_ptr ptr = curr_dir->get_dirents().find(data.at(i))->second;
+      curr_dir = ptr;
+      i++;
+   }
+   if(curr_dir->get_file_type() == false){
+      //free(curr_dir); // CHECK NEED TO FREE MEMORY
+      string filename = data.at(data.size() - 1);
+      cout << "File name: " << filename << endl;
+      parent->get_dirents().erase(filename);   
+   } else {
+      string dirname = data.at(data.size() - 1);
+      if(curr_dir->get_contents()->size() == 2) {
+         curr_dir->get_contents()->remove(dirname);
+         parent->get_dirents().erase(dirname);
+      }else {
+         throw command_error("rm: cannot remove '" + path + 
+                     "': Is a directory");
+      } 
+   }
 }
 
 void fn_rmr (inode_state& state, const wordvec& words) {
