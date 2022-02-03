@@ -47,6 +47,7 @@ class inode_state {
       void prompt (const string&);
       const inode_ptr get_root() const { return root; }
       const inode_ptr get_cwd() const { return cwd; } //return cwd
+      void set_cwd (inode_ptr curr_dir) { cwd = curr_dir; }
 };
 
 // class inode -

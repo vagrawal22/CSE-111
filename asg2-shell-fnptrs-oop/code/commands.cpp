@@ -68,6 +68,53 @@ void fn_cat (inode_state& state, const wordvec& words) {
 void fn_cd (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words);
+   if(words.size() == 1) {
+      inode_ptr root = state.get_root();
+      state.set_cwd(root);
+      return;
+   } else {
+      string requested_path = words.at(1);
+      if(requested_path[0] == '/' && requested_path.size() == 1) {
+         inode_ptr root = state.get_root();
+         state.set_cwd(root);
+         return;
+      }
+      inode_ptr curr_dir;
+      if(requested_path[0] == '/'){
+         curr_dir = state.get_root();
+      }else{
+         curr_dir = state.get_cwd();
+      }
+      size_t i = 0;
+      wordvec data = split(requested_path, "/");
+      while(i < data.size()) {
+         // Throw error if does not exist
+         cout << "Current cwd: " << curr_dir->get_inode_nr() << endl;
+         if(!curr_dir->get_dirents().contains(data.at(i))) {
+            throw command_error ("cd: " + requested_path +
+                ": No such file or directory");
+         }
+         /**if(curr_dir->get_file_type() == false){
+            throw command_error("cd: not a directory: "
+                          + requested_path);
+         }**/
+         else{ // exists
+            inode_ptr ptr = curr_dir->get_dirents().find
+            (data.at(i))->second;
+            curr_dir = ptr;  
+         }
+         if(curr_dir->get_file_type() == false){
+            throw command_error("cd: not a directory: "
+                             + requested_path);
+         }
+         i++;
+      }
+      if(curr_dir->get_file_type() == false){
+         throw command_error("cd: not a directory: " 
+                          + requested_path);
+      }
+      state.set_cwd(curr_dir);
+   }
 }
 
 void fn_echo (inode_state& state, const wordvec& words) {
@@ -144,7 +191,7 @@ void fn_ls (inode_state& state, const wordvec& words) {
           while(i < data.size()) {
              // Throw error if does not exist
              if(!curr_dir->get_dirents().contains(data.at(i))) {
-                throw command_error ("ls:" + requested_path + 
+                throw command_error ("ls: " + requested_path + 
                 ": No such file or directory");
              } else { // exists
                 inode_ptr ptr = curr_dir->get_dirents().find
