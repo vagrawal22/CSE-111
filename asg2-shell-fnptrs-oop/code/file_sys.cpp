@@ -112,6 +112,17 @@ directory_entries& base_file::get_dirents() {
 
 size_t plain_file::size() const {
    size_t size {0};
+   size_t index = 0;
+   for(string i: data) {
+      if(index >= 1) {
+         if(index == data.size() - 1) {
+            size += i.size();
+         } else {
+            size += i.size() + 1;
+         }
+      }
+      index += 1; 
+   }
    DEBUGF ('i', "size = " << size);
    return size;
 }
@@ -142,6 +153,7 @@ void plain_file::writefile (const wordvec& words) {
 
 size_t directory::size() const {
    size_t size {0};
+   size = dirents.size();
    DEBUGF ('i', "size = " << size);
    return size;
 }
@@ -152,7 +164,7 @@ void directory::remove (const string& filename) {
 
 inode_ptr directory::mkdir (const string& dirname) {
    DEBUGF ('i', dirname);
-   cout << "Hi im making a directory" << endl;
+   //cout << "Hi im making a directory" << endl;
    inode_ptr new_dir {nullptr};
    new_dir = make_shared<inode> (file_type:: DIRECTORY_TYPE);
    return new_dir;
