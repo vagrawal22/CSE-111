@@ -145,6 +145,25 @@ void fn_exit (inode_state& state, const wordvec& words) {
       int stat = stoi(words.at(1));
       exec::status(stat);
    }
+   inode_ptr root = state.get_root();
+   directory_entries& dirents = root->get_dirents();
+   if(dirents.size() == 2){
+      dirents.clear();
+   }else{
+      for(auto d : dirents){
+         wordvec data = {};
+         //data.push_back("rmr");
+         if(d.first.compare(".") != 0 && d.first.compare("..") != 0){
+            if(d.second->get_file_type() == true){
+               data.push_back("rmr");
+               string new_dirname = "/" + d.first;
+               data.push_back(new_dirname);
+               fn_rmr(state, data);
+            }
+         }
+      }
+      dirents.clear();
+   }
    // perform rmr on root
    throw ysh_exit();
 }
@@ -489,8 +508,57 @@ void fn_rm (inode_state& state, const wordvec& words) {
    }
 }
 
+static void rec_rem(inode_state& state, inode_ptr curr_dir,
+                                          inode_ptr parent, string name){
+   directory_entries& dirents = curr_dir->get_dirents();
+   for(auto d: dirents) {
+      inode_ptr d_ptr = d.second;
+      if(d_ptr->get_file_type() == false) {
+         string filename = d.first;
+         parent->get_dirents().erase(filename);        
+      }else{
+         string dirname = d.first;
+         if(dirname.compare(".") != 0 && dirname.compare("..") != 0){
+            rec_rem(state, d_ptr, curr_dir, dirname);
+         }           
+      }
+   }
+   curr_dir->get_contents()->remove(name);
+   parent->get_dirents().erase(name);
+   return;
+}
+
 void fn_rmr (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words);
+   for(size_t index = 1; index < words.size(); index++) {
+      string pathname = words.at(index);
+      inode_ptr parent = nullptr;
+      inode_ptr curr_dir;
+      if(pathname[0] == '/') {
+         curr_dir = state.get_root();
+      } else {
+         curr_dir = state.get_cwd();
+      }
+      size_t i = 0;
+      wordvec data = split(pathname, "/");
+      while (i < data.size()) {
+         if(!curr_dir->get_dirents().contains(data.at(i))) {
+            throw command_error("rmr: " + pathname +
+            ": No such file or directory");
+         }
+         parent = curr_dir;
+         inode_ptr ptr = curr_dir->get_dirents().
+                        find(data.at(i))->second;
+         curr_dir = ptr;
+         /**if(curr_dir->get_file_type() == false && i !=
+            data.size() - 1) {
+            throw command_error("lsr: " + pathname +
+                  ": No such file or directory");
+         }**/
+         i++;
+      }
+      rec_rem(state, curr_dir, parent, data.at(data.size() - 1));
+   }
 }
 
