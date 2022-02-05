@@ -1,3 +1,5 @@
+// -- Vani Agrawal (vagrawa3@ucsc.edu)
+// -- Pamela Cheema (pacheema@ucsc.edu)
 // $Id: util.cpp,v 1.15 2021-09-26 12:41:17-07 - - $
 
 #include <cstdlib>

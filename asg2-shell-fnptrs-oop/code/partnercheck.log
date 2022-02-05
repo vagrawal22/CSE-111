@@ -1,3 +1,9 @@
-partnercheck: ./PARTNER: No such file or directory
-This is not an error if this student is working alone.
-This *is* an error if working with a partner.
+partnercheck: partner = "vagrawa3"
+partnercheck: ./PARTNER: format OK:
+username = "vagrawa3"
+passwd   = "*"
+uid      = "261425"
+gid      = "100"
+gecos    = "Vani Agrawal"
+home     = "/afs/cats.ucsc.edu/users/c/vagrawa3"
+shell    = "/bin/bash"

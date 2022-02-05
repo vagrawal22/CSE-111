@@ -1,3 +1,5 @@
+// -- Vani Agrawal (vagrawa3@ucsc.edu)
+// -- Pamela Cheema (pacheema@ucsc.edu)
 // $Id: commands.h,v 1.12 2021-12-20 12:55:34-08 - - $
 
 #ifndef COMMANDS_H

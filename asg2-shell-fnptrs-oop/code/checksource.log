@@ -1,7 +1,4 @@
-checksource: README*: No such file or directory
 checksource: line length > 72 characters
 DIFFS-commands.cpp-26x23-220126: 1 errors: line 14
-commands.cpp: 12 errors: lines 191, 194, 210, 213, 238, 247--248, 258, 
-        261, 371, 382, 512
-file_sys.h: 5 errors: lines 73, 83--84, 137, 172
-checksource: TOTAL COMPLAINTS: 19
+file_sys.h: 5 errors: lines 75, 85--86, 139, 174
+checksource: TOTAL COMPLAINTS: 6

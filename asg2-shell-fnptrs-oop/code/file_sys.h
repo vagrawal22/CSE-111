@@ -1,3 +1,5 @@
+// -- Vani Agrawal (vagrawa3@ucsc.edu)
+// -- Pamela Cheema (pacheema@ucsc.edu)
 // $Id: file_sys.h,v 1.13 2022-01-26 16:10:48-08 - - $
 
 #ifndef INODE_H

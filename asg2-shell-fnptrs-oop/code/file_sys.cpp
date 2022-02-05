@@ -1,3 +1,5 @@
+// -- Vani Agrawal (vagrawa3@ucsc.edu)
+// -- Pamela Cheema (pacheema@ucsc.edu)
 // $Id: file_sys.cpp,v 1.13 2022-01-26 16:10:48-08 - - $
 
 #include <cassert>
@@ -25,7 +27,6 @@ inode_state::inode_state() {
    directory_entries& dirents = root->get_dirents();
    dirents.insert (dirent_type (".", root)); //inode number
    dirents.insert (dirent_type ("..", root));
-   // cout << "root = " << root << endl; 
    DEBUGF ('i', "root = " << root << ", cwd = " << cwd
            << ", prompt = \"" << prompt() << "\""
            << ", file_type = " << root->contents->file_type());
@@ -55,8 +56,6 @@ inode::inode(file_type type): inode_nr (next_inode_nr++) {
            break;
       default: assert (false);
    }
-   
-   //cout << "inode number: " << inode_nr << endl;
    DEBUGF ('i', "inode " << inode_nr << ", type = " << type);
 }
 
@@ -67,7 +66,6 @@ size_t inode::get_inode_nr() const {
 }
 
 bool inode::get_file_type() const{ 
-   //if(file_type_bool == true) return "DIRECTORY";
    return file_type_bool;
 }
 
@@ -98,10 +96,7 @@ inode_ptr base_file::mkdir (const string&) {
 }
 
 inode_ptr base_file::mkfile (const string&) {
-   //cout << "name = " << filename << endl; 
    throw file_error ("is a " + file_type());
-   //inode_ptr new_inode;
-   //new_inode = make_shared<inode> (file_type::DIRECTORY_TYPE);
 }
 
 directory_entries& base_file::get_dirents() {
@@ -113,6 +108,8 @@ directory_entries& base_file::get_dirents() {
 size_t plain_file::size() const {
    size_t size {0};
    size_t index = 0;
+   //iterate through each word of file data
+   //to return size 
    for(string i: data) {
       if(index >= 1) {
          if(index == data.size() - 1) {
@@ -134,25 +131,19 @@ const wordvec& plain_file::readfile() const {
 
 void plain_file::writefile (const wordvec& words) {
    DEBUGF ('i', words);
-   //cout << "hi" << endl;
+   //clear file data
    data.clear();
-   //cout << to_string(words.size()) << endl;
+   //add each word in words to file data
    int i = 0;
    for(string it: words) {
       if(i >= 1) data.push_back(it);
       i++;
    }
-   //data = words;
-   /*cout << "data vec:" << endl;
-   for(string it: data) {
-      cout << it << " ";
-   }
-   cout << endl;
-   cout << to_string(data.size()) << endl;*/
 }
 
 size_t directory::size() const {
    size_t size {0};
+   //return size of dirents
    size = dirents.size();
    DEBUGF ('i', "size = " << size);
    return size;
@@ -160,12 +151,13 @@ size_t directory::size() const {
 
 void directory::remove (const string& filename) {
    DEBUGF ('i', filename);
+   //clear dirents of folder
    dirents.clear();
 }
 
 inode_ptr directory::mkdir (const string& dirname) {
    DEBUGF ('i', dirname);
-   //cout << "Hi im making a directory" << endl;
+   //make new directory type file
    inode_ptr new_dir {nullptr};
    new_dir = make_shared<inode> (file_type:: DIRECTORY_TYPE);
    return new_dir;
@@ -173,7 +165,7 @@ inode_ptr directory::mkdir (const string& dirname) {
 
 inode_ptr directory::mkfile (const string& filename) {
    DEBUGF ('i', filename);
-   //cout << "Hi im making a file" << endl;
+   //make new plain type file
    inode_ptr new_file {nullptr};
    new_file = make_shared<inode> (file_type::PLAIN_TYPE);
    return new_file;
