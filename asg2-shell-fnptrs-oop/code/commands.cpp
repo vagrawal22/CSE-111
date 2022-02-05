@@ -144,6 +144,7 @@ void fn_exit (inode_state& state, const wordvec& words) {
       int stat = stoi(words.at(1));
       exec::status(stat);
    }
+   // perform rmr on root
    throw ysh_exit();
 }
 
@@ -259,28 +260,46 @@ void fn_lsr (inode_state& state, const wordvec& words) {
 void fn_make (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words);
-   string filename = words.at(1); // Get the file name
-   inode_ptr cwd; // Pointer to cwd
-
-   cwd = state.get_cwd();
+   string pathname = words.at(1); // Get the file name
+   inode_ptr curr_dir; // Pointer to cwd
+   if(pathname[0] == '/') {
+      curr_dir = state.get_root();
+   } else {
+      curr_dir = state.get_cwd();
+   }
+   
+   size_t i = 0;
+   wordvec data = split(pathname, "/");
+   while (i < data.size()-1) {
+      cout << data.at(i) << endl;
+      if(!curr_dir->get_dirents().contains(data.at(i))) {
+         throw command_error("make: " + pathname + 
+             ": No such file or directory");
+      }
+      inode_ptr ptr = curr_dir->get_dirents().find(data.at(i))->second;
+      curr_dir = ptr;
+      i++;
+   }
+   cout << curr_dir->get_inode_path() << endl;
    //Check to see if file already exists
-   if(cwd->get_dirents().contains(filename)) {
+   if(curr_dir->get_dirents().contains(data.at(data.size()-1))) {
       // File exists
       inode_ptr existing_file_ptr;
-      existing_file_ptr = cwd->get_dirents().find(filename)->second;
+      existing_file_ptr = curr_dir->get_dirents().find(data.at(data.size()-1))->second;
 
       if(existing_file_ptr->get_file_type() == true) { // is a directory
          throw command_error ("make: Nothing to be done for '" 
-                             + filename + "'.");        
+                             + pathname + "'.");        
       } else {
          // Replace contents
          existing_file_ptr->get_contents()->writefile(words);
       }
    } else {
       // Making file and writing to it
-      inode_ptr new_file = cwd->get_contents()->mkfile(filename);
-      directory_entries& dirents = cwd->get_dirents();
-      dirents.insert(dirent_type(filename, new_file));
+      inode_ptr new_file = curr_dir->get_contents()->mkfile(data.at(data.size()-1));
+      directory_entries& dirents = curr_dir->get_dirents();
+      cout << "word: " << data.at(data.size()-1) << endl;
+      dirents.insert(dirent_type(data.at(data.size()-1), new_file));
       new_file->get_contents()->writefile(words);
    }
 }
@@ -335,7 +354,7 @@ void fn_prompt (inode_state& state, const wordvec& words) {
 void fn_pwd (inode_state& state, const wordvec& words) {
    inode_ptr curr_dir = state.get_cwd();
    if(curr_dir == state.get_root()){
-      cout << "/" << endl;
+      cout << "/";
    }
    if(words.size() > 1){
       throw command_error("pwd: too many arguments");
@@ -378,7 +397,10 @@ void fn_rm (inode_state& state, const wordvec& words) {
       //free(curr_dir); // CHECK NEED TO FREE MEMORY
       string filename = data.at(data.size() - 1);
       cout << "File name: " << filename << endl;
-      parent->get_dirents().erase(filename);   
+      //inode_ptr ptr = parent->get_dirents().find(filename)->second;
+      //ptr->get_dirents().erase(filename);
+      //~ptr;
+      parent->get_dirents().erase(filename); 
    } else {
       string dirname = data.at(data.size() - 1);
       if(curr_dir->get_contents()->size() == 2) {

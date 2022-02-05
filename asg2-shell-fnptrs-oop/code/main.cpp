@@ -67,7 +67,6 @@ int main (int argc, char** argv) {
             // function.  Complain or call it.
             wordvec words = split (line, " \t");
             DEBUGF ('y', "words = " << words);
-            //if(words.at(0)[0].compare("#")) cout << words.at(0) << endl;
             command_fn fn = find_command_fn (words.at(0));
             fn (state, words);
          }catch (file_error& error) {
