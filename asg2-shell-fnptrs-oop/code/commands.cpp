@@ -183,7 +183,7 @@ void fn_ls (inode_state& state, const wordvec& words) {
       inode_ptr cwd;
       cwd = state.get_cwd();
       directory_entries& dirents = cwd->get_dirents();
-      cout << "/:" << endl;
+      cout << ".:" << endl;
       for (auto d: dirents) {
          inode_ptr d_ptr = d.second;
          cout << setw(6) << to_string(d_ptr->get_inode_nr()) << ' ';

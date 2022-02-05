@@ -1,19 +1,13 @@
-./yshell build Feb  5 2022 00:48:08
-inode number: 1
+./yshell build Feb  5 2022 01:34:27
 % mkdir dir
-inode number: 2
 % cd dir
 % mkdir dir2
-inode number: 3
 % mkdir dir3
-inode number: 4
 % cd dir3
 % pwd
 /dir/dir3
 % make file with stuff
-inode number: 5
 % make another file with stuff
-inode number: 6
 % cat fle another
 % echo what happened?  the previous command is bad
 what happened? the previous command is bad

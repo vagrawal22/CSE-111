@@ -1,12 +1,11 @@
-./yshell build Feb  5 2022 00:48:08
-inode number: 1
+./yshell build Feb  5 2022 01:34:27
 % prompt this is my prompt:
 this is my prompt: ls /
 /:
      1      2   ./
      1      2   ../
 this is my prompt: ls
-/:
+.:
      1      2   ./
      1      2   ../
 this is my prompt: exit 5

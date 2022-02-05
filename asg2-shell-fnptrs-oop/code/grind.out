@@ -1,12 +1,8 @@
-./yshell build Feb  5 2022 00:48:08
-inode number: 1
+./yshell build Feb  5 2022 01:34:27
 % Bad command.  Was a message printed, and the program continued?
 % make file this is the first file
-inode number: 2
 % make second file
-inode number: 3
 % make third file with more stuff in it
-inode number: 4
 % cat file
 this is the first file
 % cat second

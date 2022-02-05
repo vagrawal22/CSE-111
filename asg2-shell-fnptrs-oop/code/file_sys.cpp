@@ -56,7 +56,7 @@ inode::inode(file_type type): inode_nr (next_inode_nr++) {
       default: assert (false);
    }
    
-   cout << "inode number: " << inode_nr << endl;
+   //cout << "inode number: " << inode_nr << endl;
    DEBUGF ('i', "inode " << inode_nr << ", type = " << type);
 }
 
