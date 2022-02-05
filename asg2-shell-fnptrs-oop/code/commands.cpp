@@ -103,7 +103,7 @@ void fn_cd (inode_state& state, const wordvec& words) {
       wordvec data = split(requested_path, "/");
       while(i < data.size()) {
          // Throw error if does not exist
-         cout << "Current cwd: " << curr_dir->get_inode_nr() << endl;
+         //cout << "Current cwd: " << curr_dir->get_inode_nr() << endl;
          if(!curr_dir->get_dirents().contains(data.at(i))) {
             throw command_error ("cd: " + requested_path +
                 ": No such file or directory");
@@ -158,102 +158,103 @@ void fn_ls (inode_state& state, const wordvec& words) {
       }
     );
     //string requested_path = words.at(1);
-    if(words.size() == 1) { // If size = 1, print cwd // BASE
-       cout << "words at 1" << endl;
-       inode_ptr cwd;
-       cwd = state.get_cwd();
-       directory_entries& dirents = cwd->get_dirents();
-       cout << "/:" << endl;
-       for (auto d: dirents) {
-          inode_ptr d_ptr = d.second;
-          cout << "      " << to_string(d_ptr->get_inode_nr()) << 
-          "      ";
-          if(d_ptr->get_file_type() == true) {
-             cout << to_string(d_ptr->get_contents()->size()) 
-             << "  " << d.first << "/" << endl;
-          } else {
-             cout << to_string(d_ptr->get_contents()->size())
-             << "  " << d.first << endl;
-          }
-       }
-    } else { // print root
-       string requested_path = words.at(1);
-       //just root
-       if(requested_path[0] == '/' && requested_path.size() == 1) { 
-          inode_ptr root;
-          root = state.get_root();
-          directory_entries& dirents = root->get_dirents();
-          cout << "/:" << endl;
-          for (auto d: dirents) {
-             inode_ptr d_ptr = d.second;
-             cout << "      " << to_string(d_ptr->get_inode_nr()) <<
-             "      ";
-             if(d_ptr->get_file_type() == true) {
-                cout << to_string(d_ptr->get_contents()->size())
-                << "  " << d.first << "/" << endl;
-             } else {
-                cout << to_string(d_ptr->get_contents()->size())
-                << "  " << d.first << endl;
-             }
-          }
-       } else{
-          // while loop
-          cout << "about to go into while loop" << endl;
-          inode_ptr curr_dir;
-          if(requested_path[0] == '/') {
-             curr_dir = state.get_root();
-          } else {
-             curr_dir = state.get_cwd();
-          }
-          size_t i = 0;
-          wordvec data = split(requested_path, "/");
-          while(i < data.size()) {
-             // Throw error if does not exist
-             if(!curr_dir->get_dirents().contains(data.at(i))) {
-                throw command_error ("ls: " + requested_path + 
-                ": No such file or directory");
-             }else{
-             
-                inode_ptr ptr = curr_dir->get_dirents().find
+   if(words.size() == 1) { // If size = 1, print cwd // BASE
+      //cout << "words at 1" << endl;
+      inode_ptr cwd;
+      cwd = state.get_cwd();
+      directory_entries& dirents = cwd->get_dirents();
+      cout << "/:" << endl;
+      for (auto d: dirents) {
+         inode_ptr d_ptr = d.second;
+         cout << "      " << to_string(d_ptr->get_inode_nr()) << 
+         "      ";
+         if(d_ptr->get_file_type() == true) {
+            cout << to_string(d_ptr->get_contents()->size()) 
+            << "  " << d.first << "/" << endl;
+         } else {
+            cout << to_string(d_ptr->get_contents()->size())
+            << "  " << d.first << endl;
+         }
+      }
+   } else { // print root
+      string requested_path = words.at(1);
+      //just root
+      if(requested_path[0] == '/' && requested_path.size() == 1) { 
+         inode_ptr root;
+         root = state.get_root();
+         directory_entries& dirents = root->get_dirents();
+         cout << "/:" << endl;
+         for (auto d: dirents) {
+            inode_ptr d_ptr = d.second;
+            cout << "      " << to_string(d_ptr->get_inode_nr()) <<
+            "      ";
+            if(d_ptr->get_file_type() == true) {
+               cout << to_string(d_ptr->get_contents()->size())
+               << "  " << d.first << "/" << endl;
+            } else {
+               cout << to_string(d_ptr->get_contents()->size())
+               << "  " << d.first << endl;
+            }
+         }
+      } else{
+         // while loop
+         //cout << "about to go into while loop" << endl;
+         inode_ptr curr_dir;
+         if(requested_path[0] == '/') {
+            curr_dir = state.get_root();
+         } else {
+            curr_dir = state.get_cwd();
+         }
+         size_t i = 0;
+         wordvec data = split(requested_path, "/");
+         while(i < data.size()) {
+            // Throw error if does not exist
+            if(!curr_dir->get_dirents().contains(data.at(i))) {
+               throw command_error ("ls: " + requested_path + 
+               ": No such file or directory");
+            }else{ 
+               inode_ptr ptr = curr_dir->get_dirents().find
                                   (data.at(i))->second;
-                curr_dir = ptr;
-             }  
-             if(curr_dir->get_file_type() == false && i != data.size() - 1){
-                throw command_error("ls: "
-                             + requested_path + ": Not a directory");
-             }
-             i++;
-          } 
-          if(curr_dir->get_file_type() == false) {
-             //cout << data.at(data.size()-1) << endl;
-             cout << "/:" << endl;
-             cout << "      " << to_string(curr_dir->get_inode_nr()) <<
-             "      ";
-             cout << to_string(curr_dir->get_contents()->size())
-                << "  " << data.at(data.size()-1) << endl;
-             return;
-          }
-          directory_entries& dirents = curr_dir->get_dirents();
-          cout << "/:" << endl;
-          for (auto d: dirents) {
-             inode_ptr d_ptr = d.second;
-             cout << "      " << to_string(d_ptr->get_inode_nr()) <<
-             "      ";
-             if(d_ptr->get_file_type() == true) {
-                cout << to_string(d_ptr->get_contents()->size())
-                << "  " << d.first << "/" << endl;
-             } else {
-                cout << to_string(d_ptr->get_contents()->size())
-                << "  " << d.first << endl;
-             }
-          }
-       }   
-    }
+               curr_dir = ptr;
+            }  
+            if(curr_dir->get_file_type() == false && i != data.size() - 1){
+               throw command_error("ls: "
+               + requested_path + ": Not a directory");
+            }
+            i++;
+         } 
+         if(curr_dir->get_file_type() == false) {
+            //cout << data.at(data.size()-1) << endl;
+            cout << "/:" << endl;
+            cout << "      " << to_string(curr_dir->get_inode_nr()) <<
+            "      ";
+            cout << to_string(curr_dir->get_contents()->size())
+            << "  " << data.at(data.size()-1) << endl;
+            return;
+         }
+         directory_entries& dirents = curr_dir->get_dirents();
+         cout << "/:" << endl;
+         for (auto d: dirents) {
+            inode_ptr d_ptr = d.second;
+            cout << "      " << to_string(d_ptr->get_inode_nr()) <<
+            "      ";
+            if(d_ptr->get_file_type() == true) {
+               cout << to_string(d_ptr->get_contents()->size())
+               << "  " << d.first << "/" << endl;
+            } else {
+               cout << to_string(d_ptr->get_contents()->size())
+               << "  " << d.first << endl;
+            }
+         }
+      }   
+   }
 }
 
 void fn_lsr (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words);
+   //Base case - does not contain another folder
+
 }
 
 
@@ -271,7 +272,7 @@ void fn_make (inode_state& state, const wordvec& words) {
    size_t i = 0;
    wordvec data = split(pathname, "/");
    while (i < data.size()-1) {
-      cout << data.at(i) << endl;
+      //cout << data.at(i) << endl;
       if(!curr_dir->get_dirents().contains(data.at(i))) {
          throw command_error("make: " + pathname + 
              ": No such file or directory");
@@ -280,7 +281,7 @@ void fn_make (inode_state& state, const wordvec& words) {
       curr_dir = ptr;
       i++;
    }
-   cout << curr_dir->get_inode_path() << endl;
+   //cout << curr_dir->get_inode_path() << endl;
    //Check to see if file already exists
    if(curr_dir->get_dirents().contains(data.at(data.size()-1))) {
       // File exists
@@ -298,7 +299,7 @@ void fn_make (inode_state& state, const wordvec& words) {
       // Making file and writing to it
       inode_ptr new_file = curr_dir->get_contents()->mkfile(data.at(data.size()-1));
       directory_entries& dirents = curr_dir->get_dirents();
-      cout << "word: " << data.at(data.size()-1) << endl;
+      //cout << "word: " << data.at(data.size()-1) << endl;
       dirents.insert(dirent_type(data.at(data.size()-1), new_file));
       new_file->get_contents()->writefile(words);
    }
@@ -307,32 +308,44 @@ void fn_make (inode_state& state, const wordvec& words) {
 void fn_mkdir (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words); 
-   string dirname = words.at(1);
-   inode_ptr cwd;
-   
-   cwd = state.get_cwd();
-   // Check to see if directory exists
-   if(cwd->get_dirents().contains(dirname)) {
-      // Directory/file exists
-      throw command_error("mkdir: " + dirname + ": File exists");
-   } // CHECK STILL NEED TO COMPLETE PATHNAME TO PARENT!!!
-   else {
-      inode_ptr new_dir = cwd->get_contents()->mkdir(dirname);
-      directory_entries& dirents = cwd->get_dirents();
-      dirents.insert(dirent_type(dirname, new_dir));
-      for(auto dir: dirents) {
-         cout << dir.first << " ";
+   string pathname = words.at(1);
+   inode_ptr curr_dir;
+   if(pathname[0] == '/') {
+      curr_dir = state.get_root();
+   } else {
+      curr_dir = state.get_cwd();
+   }  
+
+   size_t i = 0;
+   wordvec data = split(pathname, "/");
+   while(i < data.size()-1) {
+      if(!curr_dir->get_dirents().contains(data.at(i))) {
+         throw command_error("mkdir: " + data.at(i) + 
+                   ": No such file or directory");
       }
-      cout << endl;
+      inode_ptr ptr = curr_dir->get_dirents().find(data.at(i))->second;
+      curr_dir = ptr;
+      if(ptr->get_file_type() == false) {
+         throw command_error("mkdir: " + data.at(i) +
+                    ": Not a directory");
+      }
+      i++;
+   }
+   // Check to see if directory exists
+   if(curr_dir->get_dirents().contains(data.at(data.size()-1))) {
+      // Directory/file exists
+      throw command_error("mkdir: " + pathname + ": File exists");
+   }
+   else {
+      inode_ptr new_dir = curr_dir->get_contents()->
+                mkdir(data.at(data.size()-1));
+      directory_entries& dirents = curr_dir->get_dirents();
+      dirents.insert(dirent_type(data.at(data.size()-1), new_dir));
 
       directory_entries& dir_dirents = new_dir->get_dirents();
       dir_dirents.insert(dirent_type(".", new_dir));
-      dir_dirents.insert(dirent_type("..", cwd));
-      new_dir->add_to_inode_path(dirname);
-      for(auto dir: dir_dirents) {
-         cout << dir.first << " ";
-      }
-      cout << endl;
+      dir_dirents.insert(dirent_type("..", curr_dir));
+      new_dir->add_to_inode_path(data.at(data.size()-1));
    }
 }
 
@@ -396,7 +409,7 @@ void fn_rm (inode_state& state, const wordvec& words) {
    if(curr_dir->get_file_type() == false){
       //free(curr_dir); // CHECK NEED TO FREE MEMORY
       string filename = data.at(data.size() - 1);
-      cout << "File name: " << filename << endl;
+      //cout << "File name: " << filename << endl;
       //inode_ptr ptr = parent->get_dirents().find(filename)->second;
       //ptr->get_dirents().erase(filename);
       //~ptr;
