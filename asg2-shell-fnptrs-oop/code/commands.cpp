@@ -2,6 +2,7 @@
 
 #include "commands.h"
 #include "debug.h"
+#include <iomanip>
 
 const command_hash cmd_hash {
    {"cat"   , fn_cat   },
@@ -64,7 +65,7 @@ void fn_cat (inode_state& state, const wordvec& words) {
                            ->second;
          curr_dir = ptr;
          if(curr_dir->get_file_type() == false && i != data.size() - 1){
-            throw command_error("ls: "
+            throw command_error("cat: "
                              + pathname + ": Not a directory");
          }
          i++;
@@ -166,14 +167,13 @@ void fn_ls (inode_state& state, const wordvec& words) {
       cout << "/:" << endl;
       for (auto d: dirents) {
          inode_ptr d_ptr = d.second;
-         cout << "      " << to_string(d_ptr->get_inode_nr()) << 
-         "      ";
+         cout << setw(6) << to_string(d_ptr->get_inode_nr()) << ' ';
          if(d_ptr->get_file_type() == true) {
-            cout << to_string(d_ptr->get_contents()->size()) 
-            << "  " << d.first << "/" << endl;
+            cout << setw(6) << to_string(d_ptr->get_contents()->size()) << ' '; 
+            cout << setw(2) << ' ' <<  d.first << "/" << endl;
          } else {
-            cout << to_string(d_ptr->get_contents()->size())
-            << "  " << d.first << endl;
+            cout << setw(6) << to_string(d_ptr->get_contents()->size()) << ' ';
+            cout << setw(2) << ' ' << d.first << endl;
          }
       }
    } else { // print root
@@ -186,14 +186,13 @@ void fn_ls (inode_state& state, const wordvec& words) {
          cout << "/:" << endl;
          for (auto d: dirents) {
             inode_ptr d_ptr = d.second;
-            cout << "      " << to_string(d_ptr->get_inode_nr()) <<
-            "      ";
+            cout << setw(6) << to_string(d_ptr->get_inode_nr()) << ' ';
             if(d_ptr->get_file_type() == true) {
-               cout << to_string(d_ptr->get_contents()->size())
-               << "  " << d.first << "/" << endl;
+               cout << setw(6) << to_string(d_ptr->get_contents()->size()) << ' ';
+               cout << setw(2) << ' ' << d.first << "/" << endl;
             } else {
-               cout << to_string(d_ptr->get_contents()->size())
-               << "  " << d.first << endl;
+               cout << setw(6) << to_string(d_ptr->get_contents()->size()) << ' ';
+               cout << setw(2) << ' ' << d.first << endl;
             }
          }
       } else{
@@ -226,27 +225,65 @@ void fn_ls (inode_state& state, const wordvec& words) {
          if(curr_dir->get_file_type() == false) {
             //cout << data.at(data.size()-1) << endl;
             cout << "/:" << endl;
-            cout << "      " << to_string(curr_dir->get_inode_nr()) <<
-            "      ";
-            cout << to_string(curr_dir->get_contents()->size())
-            << "  " << data.at(data.size()-1) << endl;
+            cout << setw(6) << to_string(curr_dir->get_inode_nr()) << ' ';
+            cout << setw(6) << to_string(curr_dir->get_contents()->size()) << ' ';
+            cout << setw(2) << ' ' << data.at(data.size()-1) << endl;
             return;
          }
          directory_entries& dirents = curr_dir->get_dirents();
-         cout << "/:" << endl;
+         cout << requested_path <<":" << endl;
          for (auto d: dirents) {
             inode_ptr d_ptr = d.second;
-            cout << "      " << to_string(d_ptr->get_inode_nr()) <<
-            "      ";
+            cout << setw(6) << to_string(d_ptr->get_inode_nr()) << ' ';
             if(d_ptr->get_file_type() == true) {
-               cout << to_string(d_ptr->get_contents()->size())
-               << "  " << d.first << "/" << endl;
+               cout << setw(6) << to_string(d_ptr->get_contents()->size()) << ' ';
+               cout << setw(2) << ' ' << d.first << "/" << endl;
             } else {
-               cout << to_string(d_ptr->get_contents()->size())
-               << "  " << d.first << endl;
+               cout << setw(6) << to_string(d_ptr->get_contents()->size()) << ' ';
+               cout << setw(2) << ' ' << d.first << endl;
             }
          }
       }   
+   }
+}
+
+static void rec_lsr(inode_state& state, inode_ptr& curr_dir) {
+   int num_directories = 0;
+   //state.set_cwd(curr_dir);
+   directory_entries& dirents = curr_dir->get_dirents();
+   inode_ptr path_dir = curr_dir;
+   string total_path = "";
+   while(path_dir != state.get_root()) {
+      total_path = path_dir->get_inode_path() + total_path;
+      inode_ptr ptr = path_dir->get_dirents().find("..")->second;
+      path_dir = ptr;
+   }
+   if(curr_dir == state.get_root()) total_path += "/";
+   cout<< total_path << ":" << endl;
+   for(auto d: dirents) {
+      inode_ptr d_ptr = d.second;
+      cout << setw(6) << to_string(d_ptr->get_inode_nr()) << ' ';
+      if(d_ptr->get_file_type() == true) {
+         num_directories++;
+         cout << setw(6) << to_string(d_ptr->get_contents()->size())
+               << ' ';
+         cout << setw(2) << ' ' << d.first << "/" << endl;
+      } else {
+         cout << setw(6) << to_string(d_ptr->get_contents()->size())
+              << ' ';
+         cout << setw(2) << ' ' << d.first << endl;
+      }
+   }
+
+   if(num_directories == 2) return;
+   
+   for(auto d: dirents) {
+      inode_ptr d_ptr = d.second;
+      if(d_ptr->get_file_type() == true) {
+         if(d.first.compare(".") != 0 && d.first.compare("..") != 0) {
+            rec_lsr(state, d_ptr);
+         }
+      }
    }
 }
 
@@ -254,7 +291,33 @@ void fn_lsr (inode_state& state, const wordvec& words) {
    DEBUGF ('c', state);
    DEBUGF ('c', words);
    //Base case - does not contain another folder
-
+   for(size_t index = 1; index < words.size(); index++) {
+      string pathname = words.at(index);
+      inode_ptr curr_dir;
+      if(pathname[0] == '/') {
+         curr_dir = state.get_root();
+      } else {
+         curr_dir = state.get_cwd();
+      }
+      size_t i = 0;
+      wordvec data = split(pathname, "/");
+      while (i < data.size()) {
+         if(!curr_dir->get_dirents().contains(data.at(i))) {
+            throw command_error("lsr: " + pathname +
+            ": No such file or directory");
+         }
+         inode_ptr ptr = curr_dir->get_dirents().
+                        find(data.at(i))->second;
+         curr_dir = ptr;
+         if(curr_dir->get_file_type() == false && i !=
+            data.size() - 1) {
+            throw command_error("lsr: " + pathname +
+                  ": No such file or directory");
+         }
+         i++;
+      }
+      rec_lsr(state, curr_dir);
+   }
 }
 
 

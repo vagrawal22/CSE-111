@@ -1,0 +1,28 @@
+./yshell build Feb  4 2022 18:22:31
+inode number: 1
+% mkdir foo
+inode number: 2
+% mkdir foo/bar
+inode number: 3
+% mkdir foo/bar/baz
+inode number: 4
+% make foo/bar/baz/file with this
+inode number: 5
+% mkdir this/mkdir/should/error/out
+% make foo/bar
+% # make foo/bar should fail because it is a directory
+% lsr /
+% cd foo
+% make file8 nine ten eleven
+inode number: 6
+% cat file8
+nine ten eleven
+% cd /
+% lsr /
+% lsr foo foo/bar
+% rmr foo
+% lsr /
+% # This tests decoding pathnames
+% # $Id: test4.ysh,v 1.1 2013-01-02 19:11:43-08 - - $
+% ^D
+yshell: exit(1)
