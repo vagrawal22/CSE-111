@@ -513,12 +513,9 @@ static void rec_rem(inode_state& state, inode_ptr curr_dir,
    directory_entries& dirents = curr_dir->get_dirents();
    for(auto d: dirents) {
       inode_ptr d_ptr = d.second;
-      if(d_ptr->get_file_type() == false) {
-         string filename = d.first;
-         parent->get_dirents().erase(filename);        
-      }else{
-         string dirname = d.first;
-         if(dirname.compare(".") != 0 && dirname.compare("..") != 0){
+      string dirname = d.first;
+      if(dirname.compare(".") != 0 && dirname.compare("..") != 0) {
+         if(d_ptr->get_file_type() == true){
             rec_rem(state, d_ptr, curr_dir, dirname);
          }           
       }

@@ -2,11 +2,20 @@ Ignoring DIFFS-commands.cpp-26x23-220126; not a valid file name (cc, h, cpp, cu,
 Done processing DIFFS-commands.cpp-26x23-220126
 Ignoring DIFFS-file_sys.cpp-13x11-220126; not a valid file name (cc, h, cpp, cu, cuh)
 Done processing DIFFS-file_sys.cpp-13x11-220126
-commands.cpp:220:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
-commands.cpp:288:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
-commands.cpp:299:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:191:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:194:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:210:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:213:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:238:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:247:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:248:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:258:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:261:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:371:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:382:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
+commands.cpp:512:  Lines should be <= 72 characters long  [whitespace/line_length] [2]
 Done processing commands.cpp
-Total errors found: 3
+Total errors found: 12
 Done processing debug.cpp
 Done processing file_sys.cpp
 Done processing main.cpp
