@@ -24,6 +24,27 @@ template <typename key_t, typename mapped_t, class less_t>
 typename listmap<key_t,mapped_t,less_t>::iterator
 listmap<key_t,mapped_t,less_t>::insert (const value_type& pair) {
    DEBUGF ('l', &pair << "->" << pair);
+   
+   cout << "Hello from insert!" << endl;
+   cout << pair.first << "->" << pair.second << endl;
+
+   /*if(empty()){
+      cout << "list empty" << endl;
+      cout << begin() << endl;
+   }*/
+   
+   //bool foundKey = false;   
+
+   for(iterator itor = begin(); itor != end(); ++itor){
+      if(){
+
+      }
+      if(less(itor->first, pair.first)){
+
+
+      }
+   }
+
    return iterator();
 }
 
