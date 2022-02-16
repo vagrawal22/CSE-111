@@ -27,22 +27,50 @@ listmap<key_t,mapped_t,less_t>::insert (const value_type& pair) {
    
    cout << "Hello from insert!" << endl;
    cout << pair.first << "->" << pair.second << endl;
-
-   /*if(empty()){
-      cout << "list empty" << endl;
-      cout << begin() << endl;
-   }*/
    
-   //bool foundKey = false;   
-
+   //bool to indicate if key was found in map
+   bool foundKey = false;
+   
+   //node pointer to first element in map
+   node* curr = anchor()->next;
+   //iterate through map
    for(iterator itor = begin(); itor != end(); ++itor){
-      if(){
-
+      //if key of pair already exists in map, then replace its value
+      if(itor->first.compare(pair.first) == 0){
+         //set the value of the key found in map to the 
+         //new value from pair
+         itor->second = pair.second;
+         //map key value sucessfully updated
+         foundKey = true;
+      //else if the current key is not less than that pair key, then
+      //insert the pair in front of the node
+      }else if(!less(itor->first, pair.first)){
+         //get previous node of curr node
+         node *prev = curr->prev;
+         //get next node of curr node
+         node *next = curr;
+         //make a new node with links of next as curr->next and
+         //prev as curr->prev and value as the pair param
+         node *new_node = new node(next, prev, pair);
+         //set curr->prev->next to the new node
+         prev->next = new_node;
+         //set the curr->next->prev to the new node
+         next->prev = new_node;
+         //new node successfully inserted
+         foundKey = true;
       }
-      if(less(itor->first, pair.first)){
+      //move curr pointer
+      curr = curr->next;
+   }
 
-
-      }
+   //if the key was not found, then insert in front of the
+   //end of the list 
+   if(foundKey == false){
+      node *prev = anchor()->prev;
+      node *next = anchor();
+      node* new_node = new node(next, prev, pair);
+      prev->next = new_node;
+      next->prev = new_node;
    }
 
    return iterator();
