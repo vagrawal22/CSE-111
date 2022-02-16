@@ -103,7 +103,29 @@ template <typename key_t, typename mapped_t, class less_t>
 typename listmap<key_t,mapped_t,less_t>::iterator
 listmap<key_t,mapped_t,less_t>::erase (iterator position) {
    DEBUGF ('l', &*position);
-   return iterator();
+   
+   //if position exists in the map, then delete it
+   if(find(position->first) == position){
+      //set curr node to the beginning of map
+      node* curr = anchor()->next;
+      //iterate through map
+      for(iterator itor = begin(); itor != end(); ++itor){
+         //if the position is found, delete it and return 
+         //the next iterator in the map
+         if(itor->first.compare(position->first) == 0){
+            node *prev = curr->prev;
+            node *next = curr->next;
+            prev->next = next;
+            next->prev = prev;
+            return ++itor;
+         }
+         //move curr to curr->next
+         curr = curr->next;
+      }
+   }  
+   
+   //if position was not found, return end
+   return end(); //check with TA what should be returned
 }
 
 

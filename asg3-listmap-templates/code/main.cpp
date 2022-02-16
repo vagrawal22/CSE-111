@@ -57,6 +57,8 @@ int main (int argc, char** argv) {
    str_str_map::iterator itor = test.begin();
    test.erase (itor);
 
+   cout << "begin" << test.begin()->first << endl;
+
    cout << "EXIT_SUCCESS" << endl;
    return EXIT_SUCCESS;
 }
