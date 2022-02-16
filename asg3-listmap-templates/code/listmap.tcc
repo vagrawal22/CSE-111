@@ -83,7 +83,17 @@ template <typename key_t, typename mapped_t, class less_t>
 typename listmap<key_t,mapped_t,less_t>::iterator
 listmap<key_t,mapped_t,less_t>::find (const key_type& that) {
    DEBUGF ('l', that);
-   return iterator();
+   
+   //iterate through map
+   //if key is found in map, then return iterator
+   for(iterator itor = begin(); itor != end(); ++itor){
+      if(itor->first.compare(that) == 0){
+         return itor;
+      }
+   }
+   
+   //key was not found, return end
+   return end();
 }
 
 //

@@ -49,6 +49,10 @@ int main (int argc, char** argv) {
         itor != test.end(); ++itor) {
       cout << "During iteration: " << *itor << endl;
    }
+   
+   if(test.find("apple") != test.end()){
+      cout << "apple is in here" << endl;
+   }
 
    str_str_map::iterator itor = test.begin();
    test.erase (itor);
