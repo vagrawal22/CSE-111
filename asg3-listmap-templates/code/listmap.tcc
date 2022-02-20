@@ -25,9 +25,6 @@ typename listmap<key_t,mapped_t,less_t>::iterator
 listmap<key_t,mapped_t,less_t>::insert (const value_type& pair) {
    DEBUGF ('l', &pair << "->" << pair);
    
-   cout << "Hello from insert!" << endl;
-   cout << pair.first << "->" << pair.second << endl;
-   
    //bool to indicate if key was found in map
    bool foundKey = false;
    
@@ -56,8 +53,9 @@ listmap<key_t,mapped_t,less_t>::insert (const value_type& pair) {
          prev->next = new_node;
          //set the curr->next->prev to the new node
          next->prev = new_node;
-         //new node successfully inserted
+         //new node successfully insert
          foundKey = true;
+         break; // break if successfully inserted
       }
       //move curr pointer
       curr = curr->next;

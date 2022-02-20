@@ -6,7 +6,7 @@
 #include <string>
 #include <unistd.h>
 #include <regex>
-#include <cstring>
+#include <fstream>
 using namespace std;
 
 #include "listmap.h"
@@ -33,53 +33,90 @@ void scan_options (int argc, char** argv) {
    }
 }
 
+str_str_map test;
+regex comment_regex {R"(^s(#.*)?$)"};
+regex key_value_pair_regex {R"(^\s*(.*?)\s*=\s*(.*?)\s*$)"};
+regex trimmed_regex {R"(^\s*([^=]+?)\s*$)"};
+
+void process_args(istream& infile) {
+   string line;
+   for(;;){
+      getline(infile, line);
+      if(infile.eof()){
+         break;
+      }
+      smatch result;
+      if(regex_search(line, result, comment_regex)){
+         continue;
+      }else if(regex_search(line, result, key_value_pair_regex)){
+         string key = result[1];
+         string value = result[2];
+         str_str_pair pair (key, value);
+         if(key.compare("") != 0  && value.compare("") == 0){
+            str_str_map::iterator itor = test.find(pair.first);
+            if(itor != test.end()){
+               test.erase(itor);
+            }
+         } else if(key.compare("") != 0 && value.compare("") != 0) {
+            test.insert(pair);
+            cout << pair.first << " = " << pair.second << endl;
+         } else if(key.compare("") == 0 && value.compare("") == 0) {
+            for (str_str_map::iterator itor = test.begin();
+               itor != test.end(); ++itor) {
+               cout << itor->first << " = " << itor->second << endl;
+            }
+         } else if(key.compare("") == 0 && value.compare("") != 0) {
+            for (str_str_map::iterator itor = test.begin();
+               itor != test.end(); ++itor) {
+               if(itor->second.compare(value) == 0) {
+                  cout << itor->first << " = " << itor->second << endl;
+               }
+            }
+         }
+      } else if(regex_search(line, result, trimmed_regex)) {
+         string key = result[1];
+         str_str_map::iterator itor = test.find(key);
+         if(itor == test.end()){
+            cout << key << ": key not found" << endl;
+         } else {
+            cout << itor->first << " = " << itor->second << endl;
+         }
+      }
+   }
+}
+
 int main (int argc, char** argv) {
    sys_info::execname (argv[0]);
    scan_options (argc, argv);
    
-   regex comment_regex {R"(^s(#.*)?$)"};
+   string progname (basename (argv[0]));
+   /**regex comment_regex {R"(^s(#.*)?$)"};
    regex key_value_pair_regex {R"(^\s*(.*?)\s*=\s*(.*?)\s*$)"};
-   regex trimmed_regex {R"(^\s*([^=]+?)\s*$)"};
+   regex trimmed_regex {R"(^\s*([^=]+?)\s*$)"};**/
+   int status = 0;
    
-   str_str_map test;
-
    if(argc == 1){
-      string line;
-      for(;;){
-         getline(cin, line);
-         if(cin.eof()){
-            break;
-         }
-         smatch result;
-         if(regex_search(line, result, comment_regex)){
-            continue;
-         }else if(regex_search(line, result, key_value_pair_regex)){
-             char *l = strdup(line.c_str());
-             char *token = strtok(l, "=");
-             string key = token;
-             token = strtok(NULL, "=");
-             string value = token;
-             str_str_pair pair (key, value);
-             cout << "pair.first: " << pair.first << endl;
-             if(key.compare("") != 0  && value.compare("") == 0){
-                str_str_map::iterator itor = test.find(pair.first);
-                if(itor != test.end()){
-                   test.erase(itor);
-                }
-             }  
-             //cout << key << " " << value <<  endl;  
+      process_args(cin);
+   } else {
+      for (char** argp = &argv[optind]; argp != &argv[argc]; ++argp){
+         string arg_name = *argp;
+         if(arg_name.compare("-") != 0) { // File input
+            ifstream infile (arg_name);
+            if(infile.fail()) {
+               status = 1;
+               cerr << progname << ": " << arg_name << ": " 
+                 << strerror(errno) << endl;
+            } else {
+               process_args(infile);
+               infile.close();
+            }
+         } else { // Stdin
+            process_args(cin);
          }
       }
    }
 
-   //str_str_map test;
-   cout << test << endl;
-   for (char** argp = &argv[optind]; argp != &argv[argc]; ++argp) {
-      str_str_pair pair (*argp, to_string<int> (argp - argv));
-      cout << "Before insert: " << pair << endl;
-      test.insert (pair);
-   }
-
+   /**
    cout << test.empty() << endl;
    for (str_str_map::iterator itor = test.begin();
         itor != test.end(); ++itor) {
@@ -94,8 +131,7 @@ int main (int argc, char** argv) {
    test.erase (itor);
 
    cout << "begin" << test.begin()->first << endl;
-
-   cout << "EXIT_SUCCESS" << endl;
-   return EXIT_SUCCESS;
+   **/
+   return status;
 }
 
