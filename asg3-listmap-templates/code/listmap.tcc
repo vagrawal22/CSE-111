@@ -1,3 +1,5 @@
+// -- Vani Agrawal vagrawa3@ucsc.edu
+// -- Pamela Cheema pacheema@ucsc.edu
 // $Id: listmap.tcc,v 1.15 2019-10-30 12:44:53-07 - - $
 
 #include "listmap.h"
@@ -15,6 +17,9 @@
 template <typename key_t, typename mapped_t, class less_t>
 listmap<key_t,mapped_t,less_t>::~listmap() {
    DEBUGF ('l', reinterpret_cast<const void*> (this));
+   while(!empty()) { // empty map
+      erase(begin()); // delete head
+   }
 }
 
 //
@@ -39,6 +44,7 @@ listmap<key_t,mapped_t,less_t>::insert (const value_type& pair) {
          itor->second = pair.second;
          //map key value sucessfully updated
          foundKey = true;
+         break;
       //else if the current key is not less than that pair key, then
       //insert the pair in front of the node
       }else if(!less(itor->first, pair.first)){
@@ -115,7 +121,9 @@ listmap<key_t,mapped_t,less_t>::erase (iterator position) {
             node *next = curr->next;
             prev->next = next;
             next->prev = prev;
-            return ++itor;
+            ++itor; // increment itor
+            delete(curr); // free memory
+            return itor;
          }
          //move curr to curr->next
          curr = curr->next;

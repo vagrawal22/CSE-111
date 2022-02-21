@@ -1,3 +1,5 @@
+// -- Vani Agrawal vagrawa3@ucsc.edu
+// -- Pamela Cheema pacheema@ucsc.edu
 // $Id: xpair.h,v 1.7 2021-12-20 12:56:53-08 - - $
 
 #ifndef XPAIR_H
