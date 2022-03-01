@@ -16,6 +16,7 @@ using namespace std;
 #include "protocol.h"
 #include "socket.h"
 
+
 logstream outlog (cout);
 struct cxi_exit: public exception {};
 
@@ -23,6 +24,7 @@ unordered_map<string,cxi_command> command_map {
    {"exit", cxi_command::EXIT},
    {"help", cxi_command::HELP},
    {"ls"  , cxi_command::LS  },
+   {"get" , cxi_command::GET},
 };
 
 static const char help[] = R"||(
@@ -46,6 +48,26 @@ void cxi_ls (client_socket& server) {
    recv_packet (server, &header, sizeof header);
    DEBUGF ('h', "received header " << header << endl);
    if (header.command != cxi_command::LSOUT) {
+      outlog << "sent LS, server did not return LSOUT" << endl;
+      outlog << "server returned " << header << endl;
+   }else {
+      size_t host_nbytes = ntohl (header.nbytes);
+      auto buffer = make_unique<char[]> (host_nbytes + 1);
+      recv_packet (server, buffer.get(), host_nbytes);
+      DEBUGF ('h', "received " << host_nbytes << " bytes");
+      buffer[host_nbytes] = '\0';
+      cout << buffer.get();
+   }
+}
+
+void cxi_get (client_socket& server, *char file_name) {
+   cxi_header header;
+   header.command = cxi_command::GET;
+   DEBUGF ('h', "sending header " << header << endl);
+   send_packet (server, &header, sizeof header);
+   recv_packet (server, &header, sizeof header);
+   DEBUGF ('h', "received header " << header << endl);
+   if (header.command != cxi_command::FILEOUT) {
       outlog << "sent LS, server did not return LSOUT" << endl;
       outlog << "server returned " << header << endl;
    }else {
@@ -93,9 +115,15 @@ int main (int argc, char** argv) {
          string line;
          getline (cin, line);
          if (cin.eof()) throw cxi_exit();
-         const auto& itor = command_map.find (line);
+         char *line_cpy = strdup(line.c_str());
+         char *cmd_name = strtok(line_cpy, " ");
+         char *file_name = strtok(NULL, " ");
+         const auto& itor = command_map.find (cmd_name);
          cxi_command cmd = itor == command_map.end()
                          ? cxi_command::ERROR : itor->second;
+         
+         //cout << "command is: " << file_name << endl;
+
          switch (cmd) {
             case cxi_command::EXIT:
                throw cxi_exit();
@@ -105,6 +133,17 @@ int main (int argc, char** argv) {
                break;
             case cxi_command::LS:
                cxi_ls (server);
+               break;
+            case cxi_command::GET:
+               //cxi_get (server);
+               cout << "hello" << endl;
+               if(file_name != NULL){
+                  cout << "file: " <<  file_name << endl;
+               }else{
+                  cout << "No file specified" << endl;
+               }
+               break;
+            case cxi_command::FILEOUT:
                break;
             default:
                outlog << line << ": invalid command" << endl;

@@ -44,6 +44,34 @@ void reply_ls (accepted_socket& client_sock, cxi_header& header) {
    DEBUGF ('h', "sent " << ls_output.size() << " bytes");
 }
 
+void reply_get (accepted_socket& client_sock, cxi_header& header){
+   cout << "In reply_get" << endl;
+   /*static const char ls_cmd[] = "ls -l 2>&1";
+   FILE* ls_pipe = popen (ls_cmd, "r");
+   if (ls_pipe == nullptr) {
+      outlog << ls_cmd << ": " << strerror (errno) << endl;
+      header.command = cxi_command::NAK;
+      header.nbytes = htonl (errno);
+      send_packet (client_sock, &header, sizeof header);
+      return;
+   }
+   string ls_output;
+   char buffer[0x1000];
+   for (;;) {
+      char* rc = fgets (buffer, sizeof buffer, ls_pipe);
+      if (rc == nullptr) break;
+      ls_output.append (buffer);
+   }
+   pclose (ls_pipe);
+   header.command = cxi_command::LSOUT;
+   header.nbytes = htonl (ls_output.size());
+   memset (header.filename, 0, FILENAME_SIZE);
+   DEBUGF ('h', "sending header " << header);
+   send_packet (client_sock, &header, sizeof header);
+   send_packet (client_sock, ls_output.c_str(), ls_output.size());
+   DEBUGF ('h', "sent " << ls_output.size() << " bytes");*/
+}
+
 
 void run_server (accepted_socket& client_sock) {
    outlog.execname (outlog.execname() + "*");
@@ -56,6 +84,9 @@ void run_server (accepted_socket& client_sock) {
          switch (header.command) {
             case cxi_command::LS: 
                reply_ls (client_sock, header);
+               break;
+            case cxi_command::GET:
+               reply_get (client_sock, header);
                break;
             default:
                outlog << "invalid client header:" << header << endl;
