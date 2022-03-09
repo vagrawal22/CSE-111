@@ -70,8 +70,8 @@ void cxi_rm (client_socket& server, char *file_name) {
    send_packet (server, &header, sizeof header);
    recv_packet (server, &header, sizeof header);
    if (header.command != cxi_command::ACK) {
-      cout << "sent RM, server did not return ACK" << endl;
-      cout << "server returned " << header << endl;
+      cout << "cxi(" << header.nbytes << "): rm " 
+        << header.filename << ": Invalid" << endl;
    } else {
       cout << "OK" << endl;
    }
@@ -84,8 +84,8 @@ void cxi_get (client_socket& server, char *file_name) {
    send_packet (server, &header, sizeof header);
    recv_packet (server, &header, sizeof header);
    if (header.command != cxi_command::FILEOUT) {
-      cout << "sent GET, server did not return FILEOUT" << endl;
-      cout << "server returned " << header << endl;
+      cout << "cxi: " << header.filename << 
+                   ":No such file or directory." << endl;
    }else {
       cout << "OK" << endl;     
       size_t host_nbytes = ntohl (header.nbytes);
@@ -100,22 +100,29 @@ void cxi_get (client_socket& server, char *file_name) {
 
 void cxi_put (client_socket& server, char *file_name) {
    cxi_header header;
-   header.command = cxi_command::GET;
+   header.command = cxi_command::PUT;
    strncpy(header.filename, file_name, sizeof(header.filename));
+   ifstream file(file_name, ios::binary);
+   if(!file) {
+      cout << "Error" << endl;
+      return;
+   }
+   file.seekg(0, file.end);
+   size_t size = file.tellg();
+   file.seekg(0, file.beg);
+   header.nbytes = htonl(size);
+   auto buffer = make_unique<char[]> (size + 1);
+   file.read(buffer.get(), size);
+   buffer[size] = '\0';
+   file.close();
    send_packet (server, &header, sizeof header);
+   send_packet (server, buffer.get(), size);
    recv_packet (server, &header, sizeof header);
-   if (header.command != cxi_command::FILEOUT) {
-      cout << "sent GET, server did not return FILEOUT" << endl;
-      cout << "server returned " << header << endl;
+   if (header.command != cxi_command::ACK) {
+      cout << "cxi: " << header.filename << 
+             ":No such file or directory." << endl;
    }else {
       cout << "OK" << endl;
-      size_t host_nbytes = ntohl (header.nbytes);
-      auto buffer = make_unique<char[]> (host_nbytes + 1);
-      recv_packet (server, buffer.get(), host_nbytes);
-      buffer[host_nbytes] = '\0';
-      ofstream file(file_name, ios::binary);
-      file.write(buffer.get(), host_nbytes);
-      file.close();
    }
 }
 
@@ -157,6 +164,7 @@ int main (int argc, char** argv) {
          char *line_cpy = strdup(line.c_str());
          char *cmd_name = strtok_r(line_cpy, " ", &line_cpy);
          char *file_name = strtok_r(line_cpy, " ", &line_cpy);
+         char *error_file = strtok_r(line_cpy, " ", &line_cpy);
          const auto& itor = command_map.find (cmd_name);
          cxi_command cmd = itor == command_map.end()
                          ? cxi_command::ERROR : itor->second;
@@ -172,24 +180,21 @@ int main (int argc, char** argv) {
                cxi_ls (server);
                break;
             case cxi_command::GET:
-               if(file_name != NULL){
+               if(file_name != NULL && error_file == NULL){
                   cxi_get (server, file_name);
-                  cout << "file: " <<  file_name << endl;
                }else{
                   cout << "No file specified" << endl;
                }
                break;
             case cxi_command::RM:
-               if(file_name != NULL) {
-                  cout << "file: " << file_name << endl;
+               if(file_name != NULL && error_file == NULL) {
                   cxi_rm (server, file_name);
                } else {
                   cout << "No file specified" << endl;
                }
                break;
             case cxi_command::PUT:
-               if(file_name != NULL) {
-                  cout << "file: " << file_name << endl;
+               if(file_name != NULL && error_file == NULL) {
                   cxi_put (server, file_name);
                } else {
                   cout << "No file specified" << endl;

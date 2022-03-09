@@ -48,14 +48,13 @@ void reply_ls (accepted_socket& client_sock, cxi_header& header) {
 }
 
 void reply_rm (accepted_socket& client_sock, cxi_header& header) {
-   //cout << "filename: " << header.filename << endl;
    int success = unlink(header.filename);
    if(success == -1) {
       header.command = cxi_command::NAK;
+      header.nbytes = htonl (errno);
    } else {
       header.command = cxi_command::ACK;
- 
-  }
+   }
    memset (header.filename, 0, FILENAME_SIZE);
    send_packet (client_sock, &header, sizeof header);
 }
@@ -63,8 +62,8 @@ void reply_rm (accepted_socket& client_sock, cxi_header& header) {
 void reply_get (accepted_socket& client_sock, cxi_header& header){
    ifstream file (header.filename, ios::binary);
    if(!file) {
-      cout << "file error" << endl;
       header.command = cxi_command::NAK;
+      header.nbytes = htonl (errno);
       send_packet(client_sock, &header, sizeof header);
       return;
    }
@@ -83,25 +82,22 @@ void reply_get (accepted_socket& client_sock, cxi_header& header){
 }
 
 void reply_put (accepted_socket& client_sock, cxi_header& header){
-   ifstream file (header.filename, ios::binary);
+   ofstream file (header.filename, ios::binary);
    if(!file) {
-      cout << "file error" << endl;
       header.command = cxi_command::NAK;
+      header.nbytes = htonl (errno);
       send_packet(client_sock, &header, sizeof header);
       return;
    }
-   header.command = cxi_command::FILEOUT;
-   file.seekg(0, file.end);
-   size_t size = file.tellg();
-   file.seekg(0, file.beg);
-   header.nbytes = htonl(size);
-   memset (header.filename, 0, FILENAME_SIZE);
-   auto buffer = make_unique<char[]> (size + 1);
-   file.read(buffer.get(), size);
-   buffer[size] = '\0';
+   header.command = cxi_command::ACK;
+   size_t host_nbytes = ntohl (header.nbytes);
+   auto buffer = make_unique<char[]> (host_nbytes + 1);
+   recv_packet(client_sock, buffer.get(), host_nbytes);
+   buffer[host_nbytes] = '\0';
+   file.write(buffer.get(), host_nbytes);
    file.close();
+   memset (header.filename, 0, FILENAME_SIZE);
    send_packet (client_sock, &header, sizeof header);
-   send_packet (client_sock, buffer.get(), size);
 }
 
 void run_server (accepted_socket& client_sock) {
