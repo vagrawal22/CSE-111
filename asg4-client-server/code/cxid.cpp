@@ -3,11 +3,14 @@
 #include <iostream>
 #include <string>
 #include <vector>
+#include <memory>
 using namespace std;
 
 #include <libgen.h>
 #include <sys/types.h>
 #include <unistd.h>
+#include <fstream>
+#include <sys/stat.h>
 
 #include "debug.h"
 #include "logstream.h"
@@ -44,34 +47,62 @@ void reply_ls (accepted_socket& client_sock, cxi_header& header) {
    DEBUGF ('h', "sent " << ls_output.size() << " bytes");
 }
 
-void reply_get (accepted_socket& client_sock, cxi_header& header){
-   cout << "In reply_get" << endl;
-   /*static const char ls_cmd[] = "ls -l 2>&1";
-   FILE* ls_pipe = popen (ls_cmd, "r");
-   if (ls_pipe == nullptr) {
-      outlog << ls_cmd << ": " << strerror (errno) << endl;
+void reply_rm (accepted_socket& client_sock, cxi_header& header) {
+   //cout << "filename: " << header.filename << endl;
+   int success = unlink(header.filename);
+   if(success == -1) {
       header.command = cxi_command::NAK;
-      header.nbytes = htonl (errno);
-      send_packet (client_sock, &header, sizeof header);
-      return;
-   }
-   string ls_output;
-   char buffer[0x1000];
-   for (;;) {
-      char* rc = fgets (buffer, sizeof buffer, ls_pipe);
-      if (rc == nullptr) break;
-      ls_output.append (buffer);
-   }
-   pclose (ls_pipe);
-   header.command = cxi_command::LSOUT;
-   header.nbytes = htonl (ls_output.size());
+   } else {
+      header.command = cxi_command::ACK;
+ 
+  }
    memset (header.filename, 0, FILENAME_SIZE);
-   DEBUGF ('h', "sending header " << header);
    send_packet (client_sock, &header, sizeof header);
-   send_packet (client_sock, ls_output.c_str(), ls_output.size());
-   DEBUGF ('h', "sent " << ls_output.size() << " bytes");*/
 }
 
+void reply_get (accepted_socket& client_sock, cxi_header& header){
+   ifstream file (header.filename, ios::binary);
+   if(!file) {
+      cout << "file error" << endl;
+      header.command = cxi_command::NAK;
+      send_packet(client_sock, &header, sizeof header);
+      return;
+   }
+   header.command = cxi_command::FILEOUT;
+   file.seekg(0, file.end);
+   size_t size = file.tellg();
+   file.seekg(0, file.beg);
+   header.nbytes = htonl(size);
+   memset (header.filename, 0, FILENAME_SIZE);
+   auto buffer = make_unique<char[]> (size + 1);
+   file.read(buffer.get(), size);
+   buffer[size] = '\0';
+   file.close();
+   send_packet (client_sock, &header, sizeof header);
+   send_packet (client_sock, buffer.get(), size);
+}
+
+void reply_put (accepted_socket& client_sock, cxi_header& header){
+   ifstream file (header.filename, ios::binary);
+   if(!file) {
+      cout << "file error" << endl;
+      header.command = cxi_command::NAK;
+      send_packet(client_sock, &header, sizeof header);
+      return;
+   }
+   header.command = cxi_command::FILEOUT;
+   file.seekg(0, file.end);
+   size_t size = file.tellg();
+   file.seekg(0, file.beg);
+   header.nbytes = htonl(size);
+   memset (header.filename, 0, FILENAME_SIZE);
+   auto buffer = make_unique<char[]> (size + 1);
+   file.read(buffer.get(), size);
+   buffer[size] = '\0';
+   file.close();
+   send_packet (client_sock, &header, sizeof header);
+   send_packet (client_sock, buffer.get(), size);
+}
 
 void run_server (accepted_socket& client_sock) {
    outlog.execname (outlog.execname() + "*");
@@ -87,6 +118,12 @@ void run_server (accepted_socket& client_sock) {
                break;
             case cxi_command::GET:
                reply_get (client_sock, header);
+               break;
+            case cxi_command::RM:
+               reply_rm (client_sock, header);
+               break;
+            case cxi_command::PUT:
+               reply_put (client_sock, header);
                break;
             default:
                outlog << "invalid client header:" << header << endl;

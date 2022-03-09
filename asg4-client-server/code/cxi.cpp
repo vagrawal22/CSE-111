@@ -5,6 +5,7 @@
 #include <string>
 #include <unordered_map>
 #include <vector>
+#include <fstream>
 using namespace std;
 
 #include <libgen.h>
@@ -24,7 +25,9 @@ unordered_map<string,cxi_command> command_map {
    {"exit", cxi_command::EXIT},
    {"help", cxi_command::HELP},
    {"ls"  , cxi_command::LS  },
-   {"get" , cxi_command::GET},
+   {"get" , cxi_command::GET },
+   {"rm"  , cxi_command::RM  },
+   {"put" , cxi_command::PUT },
 };
 
 static const char help[] = R"||(
@@ -48,8 +51,8 @@ void cxi_ls (client_socket& server) {
    recv_packet (server, &header, sizeof header);
    DEBUGF ('h', "received header " << header << endl);
    if (header.command != cxi_command::LSOUT) {
-      outlog << "sent LS, server did not return LSOUT" << endl;
-      outlog << "server returned " << header << endl;
+      cout << "sent LS, server did not return LSOUT" << endl;
+      cout << "server returned " << header << endl;
    }else {
       size_t host_nbytes = ntohl (header.nbytes);
       auto buffer = make_unique<char[]> (host_nbytes + 1);
@@ -60,23 +63,59 @@ void cxi_ls (client_socket& server) {
    }
 }
 
-void cxi_get (client_socket& server, *char file_name) {
+void cxi_rm (client_socket& server, char *file_name) {
    cxi_header header;
-   header.command = cxi_command::GET;
-   DEBUGF ('h', "sending header " << header << endl);
+   header.command = cxi_command::RM;
+   strncpy(header.filename, file_name, sizeof(header.filename));
    send_packet (server, &header, sizeof header);
    recv_packet (server, &header, sizeof header);
-   DEBUGF ('h', "received header " << header << endl);
+   if (header.command != cxi_command::ACK) {
+      cout << "sent RM, server did not return ACK" << endl;
+      cout << "server returned " << header << endl;
+   } else {
+      cout << "OK" << endl;
+   }
+}
+
+void cxi_get (client_socket& server, char *file_name) {
+   cxi_header header;
+   header.command = cxi_command::GET;
+   strncpy(header.filename, file_name, sizeof(header.filename));
+   send_packet (server, &header, sizeof header);
+   recv_packet (server, &header, sizeof header);
    if (header.command != cxi_command::FILEOUT) {
-      outlog << "sent LS, server did not return LSOUT" << endl;
-      outlog << "server returned " << header << endl;
+      cout << "sent GET, server did not return FILEOUT" << endl;
+      cout << "server returned " << header << endl;
    }else {
+      cout << "OK" << endl;     
       size_t host_nbytes = ntohl (header.nbytes);
       auto buffer = make_unique<char[]> (host_nbytes + 1);
       recv_packet (server, buffer.get(), host_nbytes);
-      DEBUGF ('h', "received " << host_nbytes << " bytes");
       buffer[host_nbytes] = '\0';
-      cout << buffer.get();
+      ofstream file(file_name, ios::binary);
+      file.write(buffer.get(), host_nbytes);
+      file.close();
+   }
+}
+
+void cxi_put (client_socket& server, char *file_name) {
+   cxi_header header;
+   header.command = cxi_command::GET;
+   strncpy(header.filename, file_name, sizeof(header.filename));
+   send_packet (server, &header, sizeof header);
+   recv_packet (server, &header, sizeof header);
+   if (header.command != cxi_command::FILEOUT) {
+      cout << "sent GET, server did not return FILEOUT" << endl;
+      cout << "server returned " << header << endl;
+   }else {
+      cout << "OK" << endl;
+      size_t host_nbytes = ntohl (header.nbytes);
+      auto buffer = make_unique<char[]> (host_nbytes + 1);
+      recv_packet (server, buffer.get(), host_nbytes);
+      buffer[host_nbytes] = '\0';
+      ofstream file(file_name, ios::binary);
+      file.write(buffer.get(), host_nbytes);
+      file.close();
    }
 }
 
@@ -116,13 +155,11 @@ int main (int argc, char** argv) {
          getline (cin, line);
          if (cin.eof()) throw cxi_exit();
          char *line_cpy = strdup(line.c_str());
-         char *cmd_name = strtok(line_cpy, " ");
-         char *file_name = strtok(NULL, " ");
+         char *cmd_name = strtok_r(line_cpy, " ", &line_cpy);
+         char *file_name = strtok_r(line_cpy, " ", &line_cpy);
          const auto& itor = command_map.find (cmd_name);
          cxi_command cmd = itor == command_map.end()
                          ? cxi_command::ERROR : itor->second;
-         
-         //cout << "command is: " << file_name << endl;
 
          switch (cmd) {
             case cxi_command::EXIT:
@@ -135,15 +172,28 @@ int main (int argc, char** argv) {
                cxi_ls (server);
                break;
             case cxi_command::GET:
-               //cxi_get (server);
-               cout << "hello" << endl;
                if(file_name != NULL){
+                  cxi_get (server, file_name);
                   cout << "file: " <<  file_name << endl;
                }else{
                   cout << "No file specified" << endl;
                }
                break;
-            case cxi_command::FILEOUT:
+            case cxi_command::RM:
+               if(file_name != NULL) {
+                  cout << "file: " << file_name << endl;
+                  cxi_rm (server, file_name);
+               } else {
+                  cout << "No file specified" << endl;
+               }
+               break;
+            case cxi_command::PUT:
+               if(file_name != NULL) {
+                  cout << "file: " << file_name << endl;
+                  cxi_put (server, file_name);
+               } else {
+                  cout << "No file specified" << endl;
+               }
                break;
             default:
                outlog << line << ": invalid command" << endl;
