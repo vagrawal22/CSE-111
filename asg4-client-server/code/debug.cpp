@@ -1,3 +1,5 @@
+// -- Vani Agrawal vagrawa3@ucsc.edu
+// -- Pamela Cheema pacheema@ucsc.edu
 // $Id: debug.cpp,v 1.3 2021-11-08 00:01:44-08 - - $
 
 #include <climits>

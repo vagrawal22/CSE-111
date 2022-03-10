@@ -1,3 +1,5 @@
+// -- Vani Agrawal vagrawa3@ucsc.edu
+// -- Pamela Cheema pacheema@ucsc.edu
 // $Id: cxid.cpp,v 1.10 2021-11-16 16:11:40-08 - - $
 
 #include <iostream>
@@ -48,55 +50,85 @@ void reply_ls (accepted_socket& client_sock, cxi_header& header) {
 }
 
 void reply_rm (accepted_socket& client_sock, cxi_header& header) {
+   //try to unlink file from header
    int success = unlink(header.filename);
+   //if not able to unlink, then return errno status
    if(success == -1) {
       header.command = cxi_command::NAK;
       header.nbytes = htonl (errno);
    } else {
+      //set the cxi command for success
       header.command = cxi_command::ACK;
    }
+   //zero out file name memory
    memset (header.filename, 0, FILENAME_SIZE);
+   //send packet with header
    send_packet (client_sock, &header, sizeof header);
 }
 
 void reply_get (accepted_socket& client_sock, cxi_header& header){
+   //open file
    ifstream file (header.filename, ios::binary);
+   //if not able to open file, then return error cxi command and
+   //send packet with header
    if(!file) {
       header.command = cxi_command::NAK;
       header.nbytes = htonl (errno);
       send_packet(client_sock, &header, sizeof header);
       return;
    }
+   //set cxi command for success
    header.command = cxi_command::FILEOUT;
+   //get length of file
    file.seekg(0, file.end);
    size_t size = file.tellg();
    file.seekg(0, file.beg);
+   //set the file size in header
    header.nbytes = htonl(size);
+   //zero out the file name memory in header
    memset (header.filename, 0, FILENAME_SIZE);
+   //create buffer
    auto buffer = make_unique<char[]> (size + 1);
+   //read file into buffer
    file.read(buffer.get(), size);
+   //null terminate
    buffer[size] = '\0';
+   //close file
    file.close();
+   //send packet with header  
    send_packet (client_sock, &header, sizeof header);
+   //send packet with buffer
    send_packet (client_sock, buffer.get(), size);
 }
 
 void reply_put (accepted_socket& client_sock, cxi_header& header){
+   //create or open file
    ofstream file (header.filename, ios::binary);
+   //if not successful, then return error cxi command
+   //and send packet with header
    if(!file) {
       header.command = cxi_command::NAK;
       header.nbytes = htonl (errno);
       send_packet(client_sock, &header, sizeof header);
       return;
    }
+   //set the cxi command for success
    header.command = cxi_command::ACK;
+   //get the file size
    size_t host_nbytes = ntohl (header.nbytes);
+   //create the buffer
    auto buffer = make_unique<char[]> (host_nbytes + 1);
+   //receive the packet with buffer
    recv_packet(client_sock, buffer.get(), host_nbytes);
+   //null terminate
    buffer[host_nbytes] = '\0';
+   //write to file from buffer
    file.write(buffer.get(), host_nbytes);
+   //close file
    file.close();
+   //zero out memory for the header file name
    memset (header.filename, 0, FILENAME_SIZE);
+   //send packet with header
    send_packet (client_sock, &header, sizeof header);
 }
 
